@@ -94,7 +94,18 @@ header{position:sticky;top:0;z-index:1000;background:white;box-shadow:0 3px 15px
 .view-content{width:min(1050px,92%);margin:28px auto 60px}
 .staff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .staff-card{background:white;border:1px solid #e8eeea;border-radius:18px;overflow:hidden}
-.staff-card img{width:100%;height:220px;object-fit:cover;object-position:top;background:#eaf0ec}
+
+/* STAFF PHOTO FIX: SHOW THE COMPLETE PHOTO WITHOUT CROPPING */
+.staff-card img{
+ width:100%;
+ height:300px;
+ display:block;
+ object-fit:contain;
+ object-position:center center;
+ background:#f1f4f1;
+ padding:5px;
+}
+
 .staff-info{text-align:center;padding:15px}
 .staff-info h3{font-size:15px;color:var(--green)}
 .staff-info p{font-size:13px;color:var(--muted)}
@@ -113,6 +124,7 @@ header{position:sticky;top:0;z-index:1000;background:white;box-shadow:0 3px 15px
 .choice{background:#edf4ef;border:2px solid #dce8df;color:var(--green);padding:15px 8px;border-radius:12px;font-weight:800}
 .choice.correct{background:#d8f1df;color:var(--green)}
 .choice.wrong{background:#ffe4e1;color:#8d3027}
+.choice:disabled{cursor:default;opacity:1}
 .score{background:#fff6df;color:#71521a;padding:12px;border-radius:11px;font-weight:800;margin:12px 0}
 .word-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .word-card{background:#edf4ef;border-radius:13px;padding:15px;text-align:center}
@@ -126,22 +138,47 @@ footer{background:#143e35;color:#d9e8e0;padding:42px 0 20px}
 footer h3{color:white;margin-bottom:10px}
 footer p,footer a{font-size:13px;color:#d0dfd8}
 .footer-bottom{text-align:center;border-top:1px solid #ffffff25;margin-top:25px;padding-top:17px;font-size:12px}
-@media(max-width:1000px){.links{gap:9px}.links a{font-size:11px}.class-grid{grid-template-columns:repeat(3,1fr)}}
+
+@media(max-width:1000px){
+ .links{gap:9px}
+ .links a{font-size:11px}
+ .class-grid{grid-template-columns:repeat(3,1fr)}
+ .staff-card img{height:280px}
+}
+
 @media(max-width:700px){
  .topbar .container{justify-content:center;text-align:center}
- .menu{display:block}.nav{min-height:70px}.brand{font-size:13px}.brand img{width:46px;height:46px}
+ .menu{display:block}
+ .nav{min-height:70px}
+ .brand{font-size:13px}
+ .brand img{width:46px;height:46px}
  .links{display:none;position:absolute;top:70px;left:0;right:0;background:white;padding:15px 5%;box-shadow:0 8px 15px #0001;flex-direction:column;align-items:stretch}
- .links.open{display:flex}.links a{padding:10px;border-bottom:1px solid #eee;font-size:14px}
- .hero{padding:50px 0}.hero-grid,.welcome-grid,.about-grid{grid-template-columns:1fr}.hero-photo img{height:240px}
- .facts-grid{grid-template-columns:repeat(2,1fr);gap:12px}.fact:nth-child(2){border:0}
- .shortcut-grid,.activity-grid{grid-template-columns:1fr}.class-grid{grid-template-columns:repeat(2,1fr)}
- .gallery-grid{grid-template-columns:repeat(2,1fr)}.gallery-grid img{height:150px}
- .about-image img{height:240px}.footer-grid{grid-template-columns:1fr}
- .staff-grid{grid-template-columns:repeat(2,1fr)}.staff-card img{height:170px}
- .letter-grid{grid-template-columns:repeat(5,1fr)}.planet-grid{grid-template-columns:repeat(2,1fr)}
- .section{padding:52px 0}.activity-panel{padding:17px}
+ .links.open{display:flex}
+ .links a{padding:10px;border-bottom:1px solid #eee;font-size:14px}
+ .hero{padding:50px 0}
+ .hero-grid,.welcome-grid,.about-grid{grid-template-columns:1fr}
+ .hero-photo img{height:240px}
+ .facts-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+ .fact:nth-child(2){border:0}
+ .shortcut-grid,.activity-grid{grid-template-columns:1fr}
+ .class-grid{grid-template-columns:repeat(2,1fr)}
+ .gallery-grid{grid-template-columns:repeat(2,1fr)}
+ .gallery-grid img{height:150px}
+ .about-image img{height:240px}
+ .footer-grid{grid-template-columns:1fr}
+ .staff-grid{grid-template-columns:repeat(2,1fr)}
+ .staff-card img{height:250px}
+ .letter-grid{grid-template-columns:repeat(5,1fr)}
+ .planet-grid{grid-template-columns:repeat(2,1fr)}
+ .section{padding:52px 0}
+ .activity-panel{padding:17px}
 }
-@media(max-width:380px){.hero h1{font-size:35px}.staff-card img{height:140px}}
+
+@media(max-width:380px){
+ .hero h1{font-size:35px}
+ .staff-grid{grid-template-columns:1fr}
+ .staff-card img{height:280px}
+}
 </style>
 </head>
 
@@ -311,7 +348,7 @@ footer p,footer a{font-size:13px;color:#d0dfd8}
 <div class="staff-card"><img src="gayathri-mv.jpeg" alt="Gayathri MV"><div class="staff-info"><h3>GAYATHRI MV</h3><p>Class 3A</p><a href="tel:9745476523">☎ 9745476523</a></div></div>
 <div class="staff-card"><img src="anugraha-bhaskar.jpeg" alt="Anugraha Bhaskar"><div class="staff-info"><h3>ANUGRAHA BHASKAR</h3><p>Class 3B</p><a href="tel:7902464408">☎ 7902464408</a></div></div>
 <div class="staff-card"><img src="sravan-vp.jpeg" alt="Saravan VP"><div class="staff-info"><h3>SARAVAN VP</h3><p>Class 4</p><a href="tel:8431043609">☎ 8431043609</a></div></div>
-<div class="staff-card"><img src="rifaq-kaniyan.jpeg" alt="Rifaq Kaniyan"><div class="staff-info"><h3>RIFAQ KANIYAN</h3><p>Class 5</p><a href="tel:9207275335">☎ 9207275335</a></div></div>
+<div class="staff-card"><img src="rifaq-kaniyan.jpeg" alt="Rifaq Kaniyan"><div class="staff-info"><h3<RIFAQ KANIYAN</h3><p>Class 5</p><a href="tel:9207275335">☎ 9207275335</a></div></div>
 </div>
 <h3 style="color:#174f43;margin:30px 0 15px">Arabic Teachers</h3>
 <div class="staff-grid">
