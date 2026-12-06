@@ -1,37 +1,440 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Official website of Kolavalloor West LP School, Kerala.">
   <meta name="theme-color" content="#123f36">
+
   <title>Kolavalloor West LP School | Official Website</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manjari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <div class="topbar"><div class="container topbar-inner"><span data-en="A place to learn, grow and shine" data-ml="പഠിക്കാനും വളരാനും തിളങ്ങാനും ഒരിടം">A place to learn, grow and shine</span><span>Kolavalloor · Kerala</span></div></div>
-  <header class="site-header"><div class="container nav-wrap">
-    <a class="brand" href="#home" aria-label="Kolavalloor West LP School home"><div class="brand-mark">KW</div><div><strong>Kolavalloor West</strong><small>LP School</small></div></a>
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
-    <nav class="nav-links" aria-label="Main navigation"><a href="#home" data-en="Home" data-ml="ഹോം">Home</a><a href="#about" data-en="About" data-ml="വിദ്യാലയം">About</a><a href="#academics" data-en="Academics" data-ml="അക്കാദമികം">Academics</a><a href="#activities" data-en="Activities" data-ml="പ്രവർത്തനങ്ങൾ">Activities</a><a href="#updates" data-en="Updates" data-ml="അറിയിപ്പുകൾ">Updates</a><a href="#gallery" data-en="Gallery" data-ml="ഗാലറി">Gallery</a><a href="#contact" data-en="Contact" data-ml="ബന്ധപ്പെടുക">Contact</a></nav>
-    <button class="lang-btn" id="languageToggle" type="button">മലയാളം</button>
-  </div></header>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span data-en="A place to learn, grow and shine"
+            data-ml="പഠിക്കാനും വളരാനും തിളങ്ങാനും ഒരിടം">
+        A place to learn, grow and shine
+      </span>
+      <span>Kolavalloor · Kerala</span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+
+      <a class="brand" href="#home">
+        <img class="brand-logo"
+             src="assets/school-logo.jpg"
+             alt="Kolavalloor West LP School Logo">
+
+        <div class="brand-name">
+          <strong>Kolavalloor West</strong>
+          <small>LP School</small>
+        </div>
+      </a>
+
+      <button class="menu-toggle"
+              aria-label="Open menu"
+              aria-expanded="false">
+        ☰
+      </button>
+
+      <nav class="nav-links">
+        <a href="#home" data-en="Home" data-ml="ഹോം">Home</a>
+        <a href="#about" data-en="About" data-ml="വിദ്യാലയം">About</a>
+        <a href="#academics" data-en="Academics" data-ml="അക്കാദമികം">Academics</a>
+        <a href="#activities" data-en="Activities" data-ml="പ്രവർത്തനങ്ങൾ">Activities</a>
+        <a href="#updates" data-en="Updates" data-ml="അറിയിപ്പുകൾ">Updates</a>
+        <a href="#gallery" data-en="Gallery" data-ml="ഗാലറി">Gallery</a>
+        <a href="#contact" data-en="Contact" data-ml="ബന്ധപ്പെടുക">Contact</a>
+      </nav>
+
+      <button class="lang-btn" id="languageToggle">
+        മലയാളം
+      </button>
+
+    </div>
+  </header>
+
   <main>
-    <section class="hero" id="home"><div class="hero-pattern"></div><div class="container hero-grid"><div class="hero-copy">
-      <span class="eyebrow" data-en="WELCOME TO OUR SCHOOL" data-ml="ഞങ്ങളുടെ വിദ്യാലയത്തിലേക്ക് സ്വാഗതം">WELCOME TO OUR SCHOOL</span>
-      <h1 data-en="Learning today.\nLeading tomorrow." data-ml="ഇന്ന് പഠിക്കാം.\nനാളെ നയിക്കാം.">Learning today.<br>Leading tomorrow.</h1>
-      <p data-en="A joyful learning space where every child is valued, encouraged and inspired to discover their potential." data-ml="ഓരോ കുട്ടിയെയും ചേർത്തുപിടിച്ച് കഴിവുകൾ കണ്ടെത്താനും ആത്മവിശ്വാസത്തോടെ വളരാനും പ്രചോദിപ്പിക്കുന്ന സന്തോഷകരമായ പഠന ഇടം.">A joyful learning space where every child is valued, encouraged and inspired to discover their potential.</p>
-      <div class="hero-actions"><a class="btn btn-light" href="#about" data-en="Discover our school" data-ml="വിദ്യാലയത്തെ അറിയാം">Discover our school</a><a class="text-link" href="#updates" data-en="Latest updates ↗" data-ml="പുതിയ അറിയിപ്പുകൾ ↗">Latest updates ↗</a></div>
-    </div><div class="hero-art"><div class="sun"></div><div class="art-card art-card-main"><div class="art-icon">✦</div><span data-en="A brighter future begins here" data-ml="ശോഭനമായ ഭാവിക്ക് ഇവിടെ തുടക്കം">A brighter future begins here</span><div class="art-illustration"><span>📚</span><span>🌱</span><span>✏️</span></div></div><div class="art-note"><b>1927 — 2027</b><small data-en="A century of learning" data-ml="വിദ്യാഭ്യാസത്തിന്റെ ഒരു നൂറ്റാണ്ട്">A century of learning</small></div></div></div></section>
-    <section class="anniversary-strip"><div class="container anniversary-inner"><div><span class="mini-label" data-en="A SPECIAL MILESTONE" data-ml="ഒരു സവിശേഷ നാഴികക്കല്ല്">A SPECIAL MILESTONE</span><h2 data-en="100 years of learning, memories and community" data-ml="പഠനത്തിന്റെയും ഓർമ്മകളുടെയും കൂട്ടായ്മയുടെയും 100 വർഷങ്ങൾ">100 years of learning, memories and community</h2></div><div class="anniversary-number"><strong>100</strong><span data-en="YEARS · 1927–2027" data-ml="വർഷങ്ങൾ · 1927–2027">YEARS · 1927–2027</span></div></div></section>
-    <section class="section" id="about"><div class="container two-col"><div><span class="section-kicker" data-en="OUR STORY" data-ml="ഞങ്ങളുടെ ചരിത്രം">OUR STORY</span><h2 data-en="A school rooted in its community" data-ml="നാടിനൊപ്പം വളർന്നൊരു വിദ്യാലയം">A school rooted in its community</h2></div><div class="section-text"><p data-en="Kolavalloor West LP School is a place where young learners begin their journey with curiosity, care and confidence. We believe that every child deserves a supportive environment to learn, explore and flourish." data-ml="കൗതുകത്തോടെയും കരുതലോടെയും ആത്മവിശ്വാസത്തോടെയും കുഞ്ഞുങ്ങൾ പഠനയാത്ര ആരംഭിക്കുന്ന ഇടമാണ് കൊളവല്ലൂർ വെസ്റ്റ് എൽ.പി. സ്കൂൾ. ഓരോ കുട്ടിക്കും പഠിക്കാനും അന്വേഷിക്കാനും വളരാനും പിന്തുണയുള്ള അന്തരീക്ഷം ലഭിക്കണമെന്ന് ഞങ്ങൾ വിശ്വസിക്കുന്നു.">Kolavalloor West LP School is a place where young learners begin their journey with curiosity, care and confidence. We believe that every child deserves a supportive environment to learn, explore and flourish.</p><a class="under-link" href="#contact" data-en="Get in touch →" data-ml="ബന്ധപ്പെടാം →">Get in touch →</a></div></div></section>
-    <section class="section soft" id="academics"><div class="container"><div class="section-heading"><div><span class="section-kicker" data-en="LEARNING JOURNEY" data-ml="പഠനയാത്ര">LEARNING JOURNEY</span><h2 data-en="Growing through every grade" data-ml="ഓരോ ക്ലാസിലും വളരാം">Growing through every grade</h2></div><p data-en="Foundational learning, creativity and confidence — step by step." data-ml="അടിസ്ഥാന പഠനം, സർഗാത്മകത, ആത്മവിശ്വാസം — ഓരോ ചുവടിലും.">Foundational learning, creativity and confidence — step by step.</p></div><div class="grade-grid"><article class="grade-card"><span>01</span><h3 data-en="Class 1" data-ml="ഒന്നാം ക്ലാസ്">Class 1</h3><p data-en="Little steps, big discoveries." data-ml="ചെറിയ ചുവടുകൾ, വലിയ കണ്ടെത്തലുകൾ.">Little steps, big discoveries.</p></article><article class="grade-card"><span>02</span><h3 data-en="Class 2" data-ml="രണ്ടാം ക്ലാസ്">Class 2</h3><p data-en="Building skills through play." data-ml="കളികളിലൂടെ കഴിവുകൾ വളർത്താം.">Building skills through play.</p></article><article class="grade-card"><span>03</span><h3 data-en="Class 3" data-ml="മൂന്നാം ക്ലാസ്">Class 3</h3><p data-en="Exploring ideas with confidence." data-ml="ആത്മവിശ്വാസത്തോടെ ആശയങ്ങൾ തേടാം.">Exploring ideas with confidence.</p></article><article class="grade-card"><span>04</span><h3 data-en="Class 4" data-ml="നാലാം ക്ലാസ്">Class 4</h3><p data-en="Thinking, creating and discovering." data-ml="ചിന്തിക്കാം, സൃഷ്ടിക്കാം, കണ്ടെത്താം.">Thinking, creating and discovering.</p></article><article class="grade-card"><span>05</span><h3 data-en="Class 5" data-ml="അഞ്ചാം ക്ലാസ്">Class 5</h3><p data-en="Ready for the next adventure." data-ml="അടുത്ത പഠനയാത്രയ്ക്ക് ഒരുങ്ങാം.">Ready for the next adventure.</p></article></div></div></section>
-    <section class="section" id="activities"><div class="container"><div class="section-heading"><div><span class="section-kicker" data-en="BEYOND THE CLASSROOM" data-ml="ക്ലാസ് മുറിക്കപ്പുറം">BEYOND THE CLASSROOM</span><h2 data-en="Learning comes alive" data-ml="അനുഭവങ്ങളിലൂടെ പഠനം">Learning comes alive</h2></div><p data-en="Every activity is an opportunity to participate, collaborate and shine." data-ml="പങ്കുചേരാനും സഹകരിക്കാനും തിളങ്ങാനുമുള്ള അവസരങ്ങളാണ് ഓരോ പ്രവർത്തനവും.">Every activity is an opportunity to participate, collaborate and shine.</p></div><div class="activity-grid"><article class="activity-card activity-green"><div class="activity-symbol">🎨</div><h3 data-en="Arts & Culture" data-ml="കലയും സംസ്കാരവും">Arts & Culture</h3><p data-en="Celebrating imagination, expression and talent." data-ml="ഭാവനയും ആവിഷ്കാരവും കഴിവുകളും ആഘോഷിക്കാം.">Celebrating imagination, expression and talent.</p></article><article class="activity-card activity-yellow"><div class="activity-symbol">⚽</div><h3 data-en="Sports & Wellness" data-ml="കായികവും ആരോഗ്യവും">Sports & Wellness</h3><p data-en="Building teamwork, fitness and fair play." data-ml="കൂട്ടായ്മയും ആരോഗ്യവും കായികമനോഭാവവും വളർത്താം.">Building teamwork, fitness and fair play.</p></article><article class="activity-card activity-blue"><div class="activity-symbol">📖</div><h3 data-en="Reading & Language" data-ml="വായനയും ഭാഷയും">Reading & Language</h3><p data-en="Opening new worlds through stories and words." data-ml="കഥകളിലൂടെയും വാക്കുകളിലൂടെയും പുതിയ ലോകങ്ങൾ തുറക്കാം.">Opening new worlds through stories and words.</p></article><article class="activity-card activity-pink"><div class="activity-symbol">🌿</div><h3 data-en="Nature & Community" data-ml="പ്രകൃതിയും സമൂഹവും">Nature & Community</h3><p data-en="Learning to care for our world together." data-ml="നമ്മുടെ ലോകത്തെ ചേർന്ന് സംരക്ഷിക്കാൻ പഠിക്കാം.">Learning to care for our world together.</p></article></div></div></section>
-    <section class="section soft" id="updates"><div class="container"><div class="section-heading"><div><span class="section-kicker" data-en="SCHOOL NOTICEBOARD" data-ml="സ്കൂൾ അറിയിപ്പുകൾ">SCHOOL NOTICEBOARD</span><h2 data-en="News & announcements" data-ml="വാർത്തകളും അറിയിപ്പുകളും">News & announcements</h2></div><span class="coming-note" data-en="Updates will appear here" data-ml="പുതിയ അറിയിപ്പുകൾ ഇവിടെ ചേർക്കും">Updates will appear here</span></div><div class="notice-panel"><div class="notice-icon">📌</div><div><b data-en="Stay connected with our school" data-ml="വിദ്യാലയ വിശേഷങ്ങൾ അറിയാം">Stay connected with our school</b><p data-en="School notices, upcoming events and important announcements will be published in this section." data-ml="സ്കൂൾ അറിയിപ്പുകൾ, വരാനിരിക്കുന്ന പരിപാടികൾ, പ്രധാന വിവരങ്ങൾ എന്നിവ ഈ വിഭാഗത്തിൽ പ്രസിദ്ധീകരിക്കുന്നതാണ്.">School notices, upcoming events and important announcements will be published in this section.</p></div><span class="notice-tag" data-en="NOTICEBOARD" data-ml="അറിയിപ്പ്">NOTICEBOARD</span></div></div></section>
-    <section class="section" id="gallery"><div class="container"><div class="section-heading"><div><span class="section-kicker" data-en="SCHOOL LIFE" data-ml="വിദ്യാലയ ജീവിതം">SCHOOL LIFE</span><h2 data-en="Moments worth remembering" data-ml="ഓർത്തുവെക്കാൻ ഒരുപാട് നിമിഷങ്ങൾ">Moments worth remembering</h2></div><p data-en="A glimpse of the learning, laughter and memories we create together." data-ml="നാം ചേർന്ന് സൃഷ്ടിക്കുന്ന പഠനത്തിന്റെയും ചിരിയുടെയും ഓർമ്മകളുടെയും ചില കാഴ്ചകൾ.">A glimpse of the learning, laughter and memories we create together.</p></div><div class="gallery-grid"><div class="gallery-placeholder g-one"><span>🌈</span><b data-en="Our school" data-ml="നമ്മുടെ വിദ്യാലയം">Our school</b></div><div class="gallery-placeholder g-two"><span>🧒🏽👧🏻</span><b data-en="Our children" data-ml="നമ്മുടെ കുട്ടികൾ">Our children</b></div><div class="gallery-placeholder g-three"><span>🎭</span><b data-en="Celebrations" data-ml="ആഘോഷങ്ങൾ">Celebrations</b></div><div class="gallery-placeholder g-four"><span>🏆</span><b data-en="Achievements" data-ml="നേട്ടങ്ങൾ">Achievements</b></div></div><p class="gallery-hint" data-en="Photo gallery placeholders — add your school's real photographs when ready." data-ml="ഫോട്ടോ ഗാലറിയുടെ മാതൃകകൾ — സ്കൂളിന്റെ യഥാർത്ഥ ചിത്രങ്ങൾ പിന്നീട് ചേർക്കാം.">Photo gallery placeholders — add your school's real photographs when ready.</p></div></section>
-    <section class="contact-band" id="contact"><div class="container contact-inner"><div><span class="section-kicker light-kicker" data-en="COME SAY HELLO" data-ml="ഞങ്ങളുമായി ബന്ധപ്പെടാം">COME SAY HELLO</span><h2 data-en="Every child's journey matters." data-ml="ഓരോ കുട്ടിയുടെയും യാത്ര വിലപ്പെട്ടതാണ്.">Every child's journey matters.</h2><p data-en="For admissions, school information and enquiries, please contact the school office." data-ml="പ്രവേശനം, സ്കൂൾ വിവരങ്ങൾ, മറ്റ് അന്വേഷണങ്ങൾ എന്നിവയ്ക്ക് സ്കൂൾ ഓഫീസുമായി ബന്ധപ്പെടുക.">For admissions, school information and enquiries, please contact the school office.</p></div><a class="btn btn-light" href="mailto:school@example.com" data-en="Email the school" data-ml="ഇമെയിൽ അയക്കാം">Email the school</a></div></section>
+
+    <!-- HOME / HERO -->
+    <section class="hero" id="home">
+
+      <div class="hero-pattern"></div>
+
+      <div class="container hero-grid">
+
+        <div class="hero-copy">
+
+          <span class="eyebrow"
+                data-en="WELCOME TO OUR SCHOOL"
+                data-ml="ഞങ്ങളുടെ വിദ്യാലയത്തിലേക്ക് സ്വാഗതം">
+            WELCOME TO OUR SCHOOL
+          </span>
+
+          <h1 data-en="Learning today. Leading tomorrow."
+              data-ml="ഇന്ന് പഠിക്കാം. നാളെ നയിക്കാം.">
+            Learning today.<br>
+            Leading tomorrow.
+          </h1>
+
+          <p data-en="A joyful learning space where every child is valued, encouraged and inspired to discover their potential."
+             data-ml="ഓരോ കുട്ടിയെയും ചേർത്തുപിടിച്ച് കഴിവുകൾ കണ്ടെത്താനും ആത്മവിശ്വാസത്തോടെ വളരാനും പ്രചോദിപ്പിക്കുന്ന സന്തോഷകരമായ പഠന ഇടം.">
+            A joyful learning space where every child is valued,
+            encouraged and inspired to discover their potential.
+          </p>
+
+          <div class="hero-actions">
+
+            <a class="btn btn-light"
+               href="#about"
+               data-en="Discover our school"
+               data-ml="വിദ്യാലയത്തെ അറിയാം">
+              Discover our school
+            </a>
+
+            <a class="text-link"
+               href="#updates"
+               data-en="Latest updates ↗"
+               data-ml="പുതിയ അറിയിപ്പുകൾ ↗">
+              Latest updates ↗
+            </a>
+
+          </div>
+
+        </div>
+
+        <!-- SCHOOL BUILDING PHOTO -->
+        <div class="hero-art">
+
+          <img class="hero-school-photo"
+               src="assets/school-building.jpg"
+               alt="Kolavalloor West LP School building">
+
+          <div class="photo-caption">
+            <span class="photo-caption-dot"></span>
+
+            <span data-en="Our school, our pride"
+                  data-ml="നമ്മുടെ വിദ്യാലയം, നമ്മുടെ അഭിമാനം">
+              Our school, our pride
+            </span>
+
+            <strong>1927 — 2027 · 100 YEARS</strong>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CENTENARY -->
+    <section class="anniversary-strip">
+      <div class="container anniversary-inner">
+
+        <div>
+          <span class="mini-label"
+                data-en="A SPECIAL MILESTONE"
+                data-ml="ഒരു സവിശേഷ നാഴികക്കല്ല്">
+            A SPECIAL MILESTONE
+          </span>
+
+          <h2 data-en="100 years of learning, memories and community"
+              data-ml="പഠനത്തിന്റെയും ഓർമ്മകളുടെയും കൂട്ടായ്മയുടെയും 100 വർഷങ്ങൾ">
+            100 years of learning, memories and community
+          </h2>
+        </div>
+
+        <div class="anniversary-number">
+          <strong>100</strong>
+          <span>YEARS · 1927–2027</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container two-col">
+
+        <div>
+          <span class="section-kicker"
+                data-en="OUR STORY"
+                data-ml="ഞങ്ങളുടെ ചരിത്രം">
+            OUR STORY
+          </span>
+
+          <h2 data-en="A school rooted in its community"
+              data-ml="നാടിനൊപ്പം വളർന്നൊരു വിദ്യാലയം">
+            A school rooted in its community
+          </h2>
+        </div>
+
+        <div class="section-text">
+
+          <p data-en="Kolavalloor West LP School is a place where young learners begin their journey with curiosity, care and confidence. We believe that every child deserves a supportive environment to learn, explore and flourish."
+             data-ml="കൗതുകത്തോടെയും കരുതലോടെയും ആത്മവിശ്വാസത്തോടെയും കുഞ്ഞുങ്ങൾ പഠനയാത്ര ആരംഭിക്കുന്ന ഇടമാണ് കൊളവല്ലൂർ വെസ്റ്റ് എൽ.പി. സ്കൂൾ. ഓരോ കുട്ടിക്കും പഠിക്കാനും അന്വേഷിക്കാനും വളരാനും പിന്തുണയുള്ള അന്തരീക്ഷം ലഭിക്കണമെന്ന് ഞങ്ങൾ വിശ്വസിക്കുന്നു.">
+            Kolavalloor West LP School is a place where young learners
+            begin their journey with curiosity, care and confidence.
+          </p>
+
+          <a class="under-link" href="#contact">
+            Get in touch →
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ACADEMICS -->
+    <section class="section soft" id="academics">
+      <div class="container">
+
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker"
+                  data-en="LEARNING JOURNEY"
+                  data-ml="പഠനയാത്ര">
+              LEARNING JOURNEY
+            </span>
+
+            <h2 data-en="Growing through every grade"
+                data-ml="ഓരോ ക്ലാസിലും വളരാം">
+              Growing through every grade
+            </h2>
+          </div>
+
+          <p data-en="Foundational learning, creativity and confidence — step by step."
+             data-ml="അടിസ്ഥാന പഠനം, സർഗാത്മകത, ആത്മവിശ്വാസം — ഓരോ ചുവടിലും.">
+            Foundational learning, creativity and confidence — step by step.
+          </p>
+        </div>
+
+        <div class="grade-grid">
+
+          <article class="grade-card">
+            <span>01</span>
+            <h3>Class 1</h3>
+            <p>Little steps, big discoveries.</p>
+          </article>
+
+          <article class="grade-card">
+            <span>02</span>
+            <h3>Class 2</h3>
+            <p>Building skills through play.</p>
+          </article>
+
+          <article class="grade-card">
+            <span>03</span>
+            <h3>Class 3</h3>
+            <p>Exploring ideas with confidence.</p>
+          </article>
+
+          <article class="grade-card">
+            <span>04</span>
+            <h3>Class 4</h3>
+            <p>Thinking, creating and discovering.</p>
+          </article>
+
+          <article class="grade-card">
+            <span>05</span>
+            <h3>Class 5</h3>
+            <p>Ready for the next adventure.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVITIES -->
+    <section class="section" id="activities">
+      <div class="container">
+
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">BEYOND THE CLASSROOM</span>
+            <h2>Learning comes alive</h2>
+          </div>
+
+          <p>Every activity is an opportunity to participate, collaborate and shine.</p>
+        </div>
+
+        <div class="activity-grid">
+
+          <article class="activity-card activity-green">
+            <div class="activity-symbol">🎨</div>
+            <h3>Arts & Culture</h3>
+            <p>Celebrating imagination, expression and talent.</p>
+          </article>
+
+          <article class="activity-card activity-yellow">
+            <div class="activity-symbol">⚽</div>
+            <h3>Sports & Wellness</h3>
+            <p>Building teamwork, fitness and fair play.</p>
+          </article>
+
+          <article class="activity-card activity-blue">
+            <div class="activity-symbol">📖</div>
+            <h3>Reading & Language</h3>
+            <p>Opening new worlds through stories and words.</p>
+          </article>
+
+          <article class="activity-card activity-pink">
+            <div class="activity-symbol">🌿</div>
+            <h3>Nature & Community</h3>
+            <p>Learning to care for our world together.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- UPDATES -->
+    <section class="section soft" id="updates">
+      <div class="container">
+
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">SCHOOL NOTICEBOARD</span>
+            <h2>News & Announcements</h2>
+          </div>
+
+          <span class="coming-note">Updates will appear here</span>
+        </div>
+
+        <div class="notice-panel">
+
+          <div class="notice-icon">📌</div>
+
+          <div>
+            <b>Stay connected with our school</b>
+
+            <p>
+              School notices, upcoming events and important
+              announcements will be published in this section.
+            </p>
+          </div>
+
+          <span class="notice-tag">NOTICEBOARD</span>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section" id="gallery">
+      <div class="container">
+
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">SCHOOL LIFE</span>
+            <h2>Moments worth remembering</h2>
+          </div>
+
+          <p>
+            A glimpse of the learning, laughter and memories
+            we create together.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+
+          <div class="gallery-placeholder g-one">
+            <span>🌈</span>
+            <b>Our school</b>
+          </div>
+
+          <div class="gallery-placeholder g-two">
+            <span>🧒🏽👧🏻</span>
+            <b>Our children</b>
+          </div>
+
+          <div class="gallery-placeholder g-three">
+            <span>🎭</span>
+            <b>Celebrations</b>
+          </div>
+
+          <div class="gallery-placeholder g-four">
+            <span>🏆</span>
+            <b>Achievements</b>
+          </div>
+
+        </div>
+
+        <p class="gallery-hint">
+          School photo gallery. More photographs will be added soon.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact-band" id="contact">
+      <div class="container contact-inner">
+
+        <div>
+          <span class="section-kicker light-kicker">
+            COME SAY HELLO
+          </span>
+
+          <h2>Every child's journey matters.</h2>
+
+          <p>
+            For admissions, school information and enquiries,
+            please contact the school office.
+          </p>
+        </div>
+
+        <a class="btn btn-light" href="mailto:school@example.com">
+          Email the school
+        </a>
+
+      </div>
+    </section>
+
   </main>
-  <footer class="footer"><div class="container footer-inner"><div class="brand footer-brand"><div class="brand-mark">KW</div><div><strong>Kolavalloor West</strong><small>LP School</small></div></div><p data-en="Learning together. Growing together." data-ml="ഒന്നിച്ച് പഠിക്കാം. ഒന്നിച്ച് വളരാം.">Learning together. Growing together.</p><small>© <span id="year"></span> Kolavalloor West LP School. <span data-en="All rights reserved." data-ml="എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.">All rights reserved.</span></small></div></footer>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+
+      <div class="brand footer-brand">
+
+        <img class="brand-logo"
+             src="assets/school-logo.jpg"
+             alt="School logo">
+
+        <div class="brand-name">
+          <strong>Kolavalloor West</strong>
+          <small>LP School</small>
+        </div>
+
+      </div>
+
+      <p>Learning together. Growing together.</p>
+
+      <small>
+        © <span id="year"></span>
+        Kolavalloor West LP School.
+        All rights reserved.
+      </small>
+
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
   <script src="script.js"></script>
-</body></html>
+
+</body>
+</html>
