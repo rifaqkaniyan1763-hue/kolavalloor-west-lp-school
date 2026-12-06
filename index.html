@@ -107,7 +107,7 @@ header {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 18px;
 }
 
 .nav-links a {
@@ -392,6 +392,152 @@ header {
   border-radius: 15px;
 }
 
+/* ADMISSION */
+.admission-section {
+  background: #f0f3e7;
+  padding: 55px 20px;
+  text-align: center;
+}
+
+.admission-section span {
+  color: #1e5a4c;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.admission-section h2 {
+  color: #123f36;
+  font-size: 30px;
+  margin: 12px 0;
+}
+
+.admission-section p {
+  color: #64736e;
+  margin-bottom: 25px;
+}
+
+.admission-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.admission-buttons a {
+  padding: 14px 24px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.admission-call {
+  background: #123f36;
+  color: white;
+}
+
+.admission-whatsapp {
+  background: #168b50;
+  color: white;
+}
+
+/* OUR STAFF */
+.staff-section {
+  background: #f5f8f4;
+  padding: 65px 20px;
+}
+
+.staff-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.staff-heading span {
+  color: #27836b;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.staff-heading h2 {
+  color: #164b3d;
+  font-size: 34px;
+  margin: 10px 0;
+}
+
+.staff-heading p {
+  color: #718078;
+}
+
+.staff-category {
+  color: #164b3d;
+  font-size: 22px;
+  margin: 35px 0 18px;
+  border-left: 4px solid #27836b;
+  padding-left: 12px;
+}
+
+.staff-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.staff-card {
+  background: white;
+  text-align: center;
+  padding: 25px 12px;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+  border: 1px solid #e6eee8;
+  transition: 0.2s;
+}
+
+.staff-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px #123f3615;
+}
+
+.staff-photo {
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  border: 4px solid #e8f4ed;
+  margin-bottom: 12px;
+  background: #e8f4ed;
+}
+
+.staff-card h4 {
+  color: #164b3d;
+  font-size: 16px;
+  margin: 8px 0;
+}
+
+.staff-card p {
+  color: #7a8980;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.staff-card a {
+  display: inline-block;
+  background: #e8f4ed;
+  color: #176b4e;
+  padding: 9px 15px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.staff-card a:hover {
+  background: #176b4e;
+  color: white;
+}
+
 /* CONTACT */
 .contact {
   background: var(--green-light);
@@ -473,7 +619,7 @@ footer {
   font-size: 12px;
 }
 
-/* MOBILE */
+/* TABLET */
 @media (max-width: 850px) {
   .nav-links {
     gap: 12px;
@@ -492,6 +638,7 @@ footer {
   }
 }
 
+/* MOBILE */
 @media (max-width: 650px) {
   .nav-wrap {
     min-height: 70px;
@@ -598,12 +745,42 @@ footer {
     height: 230px;
   }
 
+  .staff-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .staff-card {
+    padding: 20px 8px;
+  }
+
+  .staff-card h4 {
+    font-size: 14px;
+  }
+
+  .staff-photo {
+    width: 100px;
+    height: 100px;
+  }
+
+  .staff-heading h2 {
+    font-size: 28px;
+  }
+
+  .staff-category {
+    font-size: 19px;
+  }
+
   .contact h2 {
     font-size: 29px;
   }
 
   .contact-grid {
     grid-template-columns: 1fr;
+  }
+
+  .admission-section h2 {
+    font-size: 25px;
   }
 }
 
@@ -618,6 +795,10 @@ footer {
   }
 
   .activity-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .staff-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -664,9 +845,9 @@ footer {
       <a href="#activities">Activities</a>
       <a href="#updates">Updates</a>
       <a href="#gallery">Gallery</a>
-      <a href="#contact">Contact</a>
+      <a href="#staff">Our Staff</a>
       <a href="#admission">Admission</a>
-     <a href="#staff">Our Staff</a>
+      <a href="#contact">Contact</a>
     </nav>
 
   </div>
@@ -863,20 +1044,175 @@ footer {
 
       <img
         src="school%20logo.jpeg"
-        alt="School centenary logo">
+        alt="School logo">
 
     </div>
+  </div>
+</section>
+
+<!-- OUR STAFF -->
+<section class="staff-section" id="staff">
+  <div class="container">
+
+    <div class="staff-heading">
+      <span>OUR SCHOOL FAMILY</span>
+      <h2>Meet Our Teachers</h2>
+      <p>Our Dedicated Team of Educators</p>
+    </div>
+
+    <!-- HEADMASTER -->
+    <h3 class="staff-category">Headmaster</h3>
+
+    <div class="staff-grid">
+      <div class="staff-card">
+        <img class="staff-photo"
+          src="kp-rajesh.jpeg"
+          alt="KP Rajesh">
+
+        <h4>KP RAJESH</h4>
+        <p>Headmaster</p>
+        <a href="tel:9496420007">📞 Call Now</a>
+      </div>
+    </div>
+
+    <!-- CLASS TEACHERS -->
+    <h3 class="staff-category">Class Teachers</h3>
+
+    <div class="staff-grid">
+
+      <div class="staff-card">
+        <img class="staff-photo"
+          src="soumya-balan.jpeg"
+          alt="Soumya Balan">
+
+        <h4>SOUMYA BALAN</h4>
+        <p>Class 1</p>
+        <a href="tel:9495468066">📞 Call Now</a>
+      </div>
+
+      <div class="staff-card">
+        <img class="staff-photo"
+          src="bindhu-k.jpeg"
+          alt="Bindhu K">
+
+        <h4>BINDHU K</h4>
+        <p>Class 2</p>
+        <a href="tel:8943474179">📞 Call Now</a>
+      </div>
+
+      <div class="staff-card">
+        <img class="staff-photo"
+          src="gayathri-mv.jpeg"
+          alt="Gayathri MV">
+
+        <h4>GAYATHRI MV</h4>
+        <p>Class 3A</p>
+        <a href="tel:9745476523">📞 Call Now</a>
+      </div>
+
+      <div class="staff-card">
+        <img class="staff-photo"
+          src="anugraha-bhaskar.jpeg"
+          alt="Anugraha Bhaskar">
+
+        <h4>ANUGRAHA BHASKAR</h4>
+        <p>Class 3B</p>
+        <a href="tel:7902464408">📞 Call Now</a>
+      </div>
+
+      <div class="staff-card">
+        <img class="staff-photo"
+          src="sravan-vp.jpeg"
+          alt="Saravan VP">
+
+        <h4>SARAVAN VP</h4>
+        <p>Class 4</p>
+        <a href="tel:8431043609">📞 Call Now</a>
+      </div>
+
+      <div class="staff-card">
+        <img class="staff-photo"
+          src="rifaq-kaniyan.jpeg"
+          alt="Rifaq Kaniyan">
+
+        <h4>RIFAQ KANIYAN</h4>
+        <p>Class 5</p>
+        <a href="tel:9207275335">📞 Call Now</a>
+      </div>
+
+    </div>
+
+    <!-- ARABIC TEACHERS -->
+    <h3 class="staff-category">Arabic Teachers</h3>
+
+    <div class="staff-grid">
+
+      <div class="staff-card">
+        <img class="staff-photo"
+          src="muhammed-mk.jpeg"
+          alt="Muhammed MK">
+
+        <h4>MUHAMMED MK</h4>
+        <p>Arabic Teacher</p>
+        <a href="tel:8075238623">📞 Call Now</a>
+      </div>
+
+      <div class="staff-card">
+        <img class="staff-photo"
+          src="shadiya.jpeg"
+          alt="Shadiya">
+
+        <h4>SHADIYA</h4>
+        <p>Arabic Teacher</p>
+        <a href="tel:8304865838">📞 Call Now</a>
+      </div>
+
+    </div>
+
+    <!-- KG TEACHERS -->
+    <h3 class="staff-category">KG Teachers</h3>
+
+    <div class="staff-grid">
+
+      <div class="staff-card">
+        <img class="staff-photo"
+          src="shahina.jpeg"
+          alt="Shahina">
+
+        <h4>SHAHINA</h4>
+        <p>KG Teacher</p>
+        <a href="tel:7034882824">📞 Call Now</a>
+      </div>
+
+      <div class="staff-card">
+        <img class="staff-photo"
+          src="jimna.jpeg"
+          alt="Jimna">
+
+        <h4>JIMNA</h4>
+        <p>KG Teacher</p>
+        <a href="tel:8304818441">📞 Call Now</a>
+      </div>
+
+    </div>
+
   </div>
 </section>
 
 <!-- ADMISSION SECTION -->
 <section class="admission-section" id="admission">
   <div class="container">
+
     <span>ADMISSIONS OPEN 2027–28</span>
+
     <h2>Give Your Child a Bright Beginning!</h2>
-    <p>Contact Kolavalloor West LP School for admission enquiries.</p>
+
+    <p>
+      Contact Kolavalloor West LP School for admission enquiries.
+    </p>
 
     <div class="admission-buttons">
+
       <a href="tel:9496420007" class="admission-call">
         📞 Call Now
       </a>
@@ -888,256 +1224,7 @@ footer {
         rel="noopener">
         💬 WhatsApp Enquiry
       </a>
-    </div>
-  </div>
-</section>
 
-<style>
-.admission-section {
-  background: #f0f3e7;
-  padding: 55px 20px;
-  text-align: center;
-}
-
-.admission-section span {
-  color: #1e5a4c;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-.admission-section h2 {
-  color: #123f36;
-  font-size: 30px;
-  margin: 12px 0;
-}
-
-.admission-section p {
-  color: #64736e;
-  margin-bottom: 25px;
-}
-
-.admission-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.admission-buttons a {
-  padding: 14px 24px;
-  border-radius: 30px;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 14px;
-}
-
-.admission-call {
-  background: #123f36;
-  color: white;
-}
-
-.admission-whatsapp {
-  background: #168b50;
-  color: white;
-}
-  
-/* OUR STAFF */
-.staff-section {
-  background: #f5f8f4;
-  padding: 65px 20px;
-}
-
-.staff-heading {
-  text-align: center;
-  margin-bottom: 35px;
-}
-
-.staff-heading span {
-  color: #27836b;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-.staff-heading h2 {
-  color: #164b3d;
-  font-size: 34px;
-  margin: 10px 0;
-}
-
-.staff-heading p {
-  color: #718078;
-}
-
-.staff-category {
-  color: #164b3d;
-  font-size: 22px;
-  margin: 35px 0 18px;
-  border-left: 4px solid #27836b;
-  padding-left: 12px;
-}
-
-.staff-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.staff-card {
-  background: white;
-  text-align: center;
-  padding: 25px 12px;
-  border-radius: 16px;
-  box-shadow: 0 4px 18px rgba(0,0,0,0.06);
-  border: 1px solid #e6eee8;
-}
-
-.staff-icon {
-  font-size: 32px;
-  margin-bottom: 10px;
-}
-
-.staff-card h4 {
-  color: #164b3d;
-  font-size: 16px;
-  margin: 8px 0;
-}
-
-.staff-card p {
-  color: #7a8980;
-  font-size: 14px;
-  margin-bottom: 15px;
-}
-
-.staff-card a {
-  display: inline-block;
-  background: #e8f4ed;
-  color: #176b4e;
-  padding: 9px 15px;
-  border-radius: 25px;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-@media (max-width: 650px) {
-  .staff-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-  }
-
-  .staff-card {
-    padding: 20px 8px;
-  }
-
-  .staff-card h4 {
-    font-size: 14px;
-  }
-
-  .staff-heading h2 {
-    font-size: 28px;
-  }
-}
-
-</style>
-
-<!-- OUR STAFF SECTION -->
-<section class="staff-section" id="staff">
-  <div class="container">
-    <div class="staff-heading">
-      <span>OUR SCHOOL FAMILY</span>
-      <h2>Meet Our Teachers</h2>
-      <p>Our Dedicated Team of Educators</p>
-    </div>
-
-    <h3 class="staff-category">Headmaster</h3>
-    <div class="staff-grid">
-      <div class="staff-card">
-        <div class="staff-icon">👨‍🏫</div>
-        <h4>KP RAJESH</h4>
-        <p>Headmaster</p>
-        <a href="tel:9496420007">📞 9496420007</a>
-      </div>
-    </div>
-
-    <h3 class="staff-category">Class Teachers</h3>
-    <div class="staff-grid">
-      <div class="staff-card">
-        <div class="staff-icon">👩‍🏫</div>
-        <h4>SOUMYA BALAN</h4>
-        <p>Class 1</p>
-        <a href="tel:9495468066">📞 9495468066</a>
-      </div>
-
-      <div class="staff-card">
-        <div class="staff-icon">👩‍🏫</div>
-        <h4>BINDHU K</h4>
-        <p>Class 2</p>
-        <a href="tel:8943474179">📞 8943474179</a>
-      </div>
-
-      <div class="staff-card">
-        <div class="staff-icon">👩‍🏫</div>
-        <h4>GAYATHRI MV</h4>
-        <p>Class 3A</p>
-        <a href="tel:9745476523">📞 9745476523</a>
-      </div>
-
-      <div class="staff-card">
-        <div class="staff-icon">👩‍🏫</div>
-        <h4>ANUGRAHA BHASKAR</h4>
-        <p>Class 3B</p>
-        <a href="tel:7902464408">📞 7902464408</a>
-      </div>
-
-      <div class="staff-card">
-        <div class="staff-icon">👨‍🏫</div>
-        <h4>SARAVAN VP</h4>
-        <p>Class 4</p>
-        <a href="tel:8431043609">📞 8431043609</a>
-      </div>
-
-      <div class="staff-card">
-        <div class="staff-icon">👨‍🏫</div>
-        <h4>RIFAQ KANIYAN</h4>
-        <p>Class 5</p>
-        <a href="tel:9207275335">📞 9207275335</a>
-      </div>
-    </div>
-
-    <h3 class="staff-category">Arabic Teachers</h3>
-    <div class="staff-grid">
-      <div class="staff-card">
-        <div class="staff-icon">👨‍🏫</div>
-        <h4>MUHAMMED MK</h4>
-        <p>Arabic Teacher</p>
-        <a href="tel:8075238623">📞 8075238623</a>
-      </div>
-
-      <div class="staff-card">
-        <div class="staff-icon">👩‍🏫</div>
-        <h4>SHADIYA</h4>
-        <p>Arabic Teacher</p>
-        <a href="tel:8304865838">📞 8304865838</a>
-      </div>
-    </div>
-
-    <h3 class="staff-category">KG Teachers</h3>
-    <div class="staff-grid">
-      <div class="staff-card">
-        <div class="staff-icon">👩‍🏫</div>
-        <h4>SHAHINA</h4>
-        <p>KG Teacher</p>
-        <a href="tel:7034882824">📞 7034882824</a>
-      </div>
-
-      <div class="staff-card">
-        <div class="staff-icon">👩‍🏫</div>
-        <h4>JIMNA</h4>
-        <p>KG Teacher</p>
-        <a href="tel:8304818441">📞 8304818441</a>
-      </div>
     </div>
   </div>
 </section>
