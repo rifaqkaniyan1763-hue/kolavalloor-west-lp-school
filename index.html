@@ -396,17 +396,62 @@ header {
 .contact {
   background: var(--green-light);
   color: white;
-  padding: 65px 0;
+  padding: 70px 0;
 }
 
 .contact h2 {
   font-size: 36px;
-  margin-bottom: 12px;
+  margin: 12px 0;
 }
 
-.contact p {
+.contact-intro {
   color: #d7e5dc;
   max-width: 600px;
+  margin-bottom: 30px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.contact-card {
+  background: #ffffff12;
+  border: 1px solid #ffffff30;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.contact-card span {
+  display: block;
+  color: #c6dfb7;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  margin-bottom: 7px;
+  text-transform: uppercase;
+}
+
+.contact-card p,
+.contact-card a {
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contact-card a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+.contact-note {
+  color: #d7e5dc;
+  font-size: 13px;
+  margin-top: 25px;
 }
 
 /* FOOTER */
@@ -556,6 +601,10 @@ footer {
   .contact h2 {
     font-size: 29px;
   }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 380px) {
@@ -581,7 +630,7 @@ footer {
 <div class="topbar">
   <div class="container topbar-inner">
     <span>Welcome to Kolavalloor West LP School</span>
-    <span>Kolavalloor · Kerala</span>
+    <span>Cheruparamba · Kerala</span>
   </div>
 </div>
 
@@ -594,6 +643,7 @@ footer {
         class="brand-logo"
         src="school%20logo.jpeg"
         alt="Kolavalloor West LP School Logo">
+
       <div class="brand-name">
         <strong>Kolavalloor West</strong>
         <small>LP School</small>
@@ -635,8 +685,13 @@ footer {
       </p>
 
       <div class="hero-buttons">
-        <a href="#about" class="button button-light">Discover Our School</a>
-        <a href="#activities" class="button button-outline">Our Activities</a>
+        <a href="#about" class="button button-light">
+          Discover Our School
+        </a>
+
+        <a href="#activities" class="button button-outline">
+          Our Activities
+        </a>
       </div>
     </div>
 
@@ -706,6 +761,7 @@ footer {
     </p>
 
     <div class="grade-grid">
+
       <div class="grade-card">
         <span>GRADE 01</span>
         <h3>Class 1</h3>
@@ -730,8 +786,8 @@ footer {
         <span>GRADE 05</span>
         <h3>Class 5</h3>
       </div>
-    </div>
 
+    </div>
   </div>
 </section>
 
@@ -769,7 +825,6 @@ footer {
       </div>
 
     </div>
-
   </div>
 </section>
 
@@ -799,15 +854,16 @@ footer {
     <h2 class="section-title">A Glimpse of Our School</h2>
 
     <div class="gallery-grid">
+
       <img
         src="School-building%20.jpg"
-        alt="School building">
+        alt="Kolavalloor West LP School building">
 
       <img
         src="school%20logo.jpeg"
         alt="School centenary logo">
-    </div>
 
+    </div>
   </div>
 </section>
 
@@ -816,15 +872,55 @@ footer {
   <div class="container">
 
     <div class="section-label" style="color:#c6dfb7;">
-      Get in Touch
+      CONTACT US
     </div>
 
     <h2>Kolavalloor West LP School</h2>
 
-    <p>
-      A place to learn, grow and shine.
-      We welcome students, parents, former students
-      and the entire community to be part of our journey.
+    <p class="contact-intro">
+      A place to learn, grow and shine. We welcome students,
+      parents, former students and the entire community
+      to be part of our journey.
+    </p>
+
+    <div class="contact-grid">
+
+      <div class="contact-card">
+        <span>School Address</span>
+        <p>Cheruparamba, Kerala</p>
+      </div>
+
+      <div class="contact-card">
+        <span>Sub District</span>
+        <p>Panoor Sub District</p>
+      </div>
+
+      <div class="contact-card">
+        <span>Post Office</span>
+        <p>Cheruparamba</p>
+      </div>
+
+      <div class="contact-card">
+        <span>PIN Code</span>
+        <p>670693</p>
+      </div>
+
+      <div class="contact-card">
+        <span>Phone Number</span>
+        <a href="tel:9496420007">9496420007</a>
+      </div>
+
+      <div class="contact-card">
+        <span>Email Address</span>
+        <a href="mailto:kolavalloorwestlpschool@gmail.com">
+          kolavalloorwestlpschool@gmail.com
+        </a>
+      </div>
+
+    </div>
+
+    <p class="contact-note">
+      Kolavalloor West LP School · Cheruparamba · Panoor Sub District
     </p>
 
   </div>
@@ -849,6 +945,7 @@ menuButton.addEventListener("click", function () {
   navLinks.classList.toggle("open");
 
   const isOpen = navLinks.classList.contains("open");
+
   menuButton.setAttribute("aria-expanded", isOpen);
   menuButton.textContent = isOpen ? "✕" : "☰";
 });
