@@ -5,11 +5,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kolavalloor West LP School</title>
+
 <style>
 :root{--green:#174f43;--green2:#286b59;--gold:#d7a94b;--cream:#f7f5ee;--ink:#20312d;--muted:#687873}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{font-family:Arial,sans-serif;background:#fbfcfa;color:var(--ink);line-height:1.6}
+body.locked{overflow:hidden}
 a{text-decoration:none;color:inherit}
 button{font:inherit;cursor:pointer}
 .container{width:min(1160px,92%);margin:auto}
@@ -31,7 +33,6 @@ header{position:sticky;top:0;z-index:1000;background:white;box-shadow:0 3px 15px
 .links{display:flex;gap:16px;align-items:center}
 .links a{font-size:13px;font-weight:700;color:#42534d}
 .links a:hover{color:var(--green2)}
-.links .portal-nav{color:var(--green);background:#f9edcc;padding:8px 10px;border-radius:8px;white-space:nowrap}
 .menu{display:none;border:0;background:var(--green);color:white;padding:10px 14px;border-radius:9px}
 .century{text-align:center;background:#173f36;color:white;padding:10px;font-weight:800;letter-spacing:1px;font-size:13px}
 .century span{color:#f2ce7d}
@@ -95,18 +96,7 @@ header{position:sticky;top:0;z-index:1000;background:white;box-shadow:0 3px 15px
 .view-content{width:min(1050px,92%);margin:28px auto 60px}
 .staff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .staff-card{background:white;border:1px solid #e8eeea;border-radius:18px;overflow:hidden}
-
-/* STAFF PHOTO FIX: SHOW THE COMPLETE PHOTO WITHOUT CROPPING */
-.staff-card img{
- width:100%;
- height:300px;
- display:block;
- object-fit:contain;
- object-position:center center;
- background:#f1f4f1;
- padding:5px;
-}
-
+.staff-card img{width:100%;height:220px;object-fit:cover;object-position:top;background:#eaf0ec}
 .staff-info{text-align:center;padding:15px}
 .staff-info h3{font-size:15px;color:var(--green)}
 .staff-info p{font-size:13px;color:var(--muted)}
@@ -125,10 +115,8 @@ header{position:sticky;top:0;z-index:1000;background:white;box-shadow:0 3px 15px
 .choice{background:#edf4ef;border:2px solid #dce8df;color:var(--green);padding:15px 8px;border-radius:12px;font-weight:800}
 .choice.correct{background:#d8f1df;color:var(--green)}
 .choice.wrong{background:#ffe4e1;color:#8d3027}
-.choice:disabled{cursor:default;opacity:1}
+.choice:disabled{opacity:1}
 .score{background:#fff6df;color:#71521a;padding:12px;border-radius:11px;font-weight:800;margin:12px 0}
-.word-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.word-card{background:#edf4ef;border-radius:13px;padding:15px;text-align:center}
 .planet-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .planet{background:#edf4ef;border-radius:12px;padding:15px;text-align:center;color:var(--green);font-weight:800}
 .planet span{display:block;font-size:28px}
@@ -140,50 +128,104 @@ footer h3{color:white;margin-bottom:10px}
 footer p,footer a{font-size:13px;color:#d0dfd8}
 .footer-bottom{text-align:center;border-top:1px solid #ffffff25;margin-top:25px;padding-top:17px;font-size:12px}
 
-@media(max-width:1000px){
- .links{gap:9px}
- .links a{font-size:11px}
- .class-grid{grid-template-columns:repeat(3,1fr)}
- .staff-card img{height:280px}
+/* WELCOME LAUNCH SCREEN */
+#launchScreen{
+ position:fixed;inset:0;z-index:9999;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:20px;
+ color:white;
+ background:radial-gradient(circle at top,#367b68,#092d25 75%);
 }
-
+.launch-content{position:relative;z-index:2;max-width:700px}
+.launch-logo{
+ width:110px;height:110px;object-fit:contain;
+ background:white;border-radius:50%;padding:10px;
+ margin-bottom:20px;box-shadow:0 0 35px #ffffff55;
+}
+.launch-small{letter-spacing:4px;color:#f5d58d;font-size:12px;font-weight:bold}
+.launch-content h1{
+ font-size:clamp(32px,7vw,65px);line-height:1.15;
+ margin:18px 0;color:#fff;
+}
+.launch-content h1 span{color:#f5d58d}
+.launch-content p{font-size:17px;color:#e2eee8;margin-bottom:28px}
+#launchButton{
+ border:0;border-radius:50px;padding:16px 42px;
+ background:linear-gradient(135deg,#ffe49c,#d7a94b);
+ color:#173f36;font-size:19px;font-weight:900;
+ box-shadow:0 8px 30px #0005;
+ transition:.25s;
+}
+#launchButton:hover{transform:scale(1.07)}
+#launchScreen.leaving{animation:launchOut 1s forwards}
+@keyframes launchOut{to{opacity:0;visibility:hidden;transform:scale(1.08)}}
+#celebration{
+ position:fixed;inset:0;z-index:10000;display:none;
+ align-items:center;justify-content:center;text-align:center;
+ padding:20px;background:#092d25ed;color:white;overflow:hidden;
+}
+#celebration.show{display:flex}
+.greeting-content{position:relative;z-index:3;animation:greetIn 1s ease both}
+.greeting-content h2{font-size:clamp(30px,6vw,58px);color:#f5d58d;line-height:1.2}
+.greeting-content h3{font-size:clamp(21px,4vw,34px);margin:15px 0}
+.greeting-content p{color:#e2eee8;font-size:17px}
+.greeting-content button{margin-top:25px;border:1px solid #f5d58d;background:transparent;color:white;border-radius:30px;padding:13px 25px;font-weight:bold}
+@keyframes greetIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.confetti{
+ position:absolute;top:-20px;width:9px;height:15px;
+ animation:fall 3.5s linear forwards;opacity:.95;
+}
+@keyframes fall{to{transform:translateY(110vh) rotate(900deg);opacity:.1}}
+.spark{
+ position:absolute;width:7px;height:7px;border-radius:50%;
+ background:#ffe49c;box-shadow:0 0 18px 7px #ffd36a;
+ animation:spark 1.2s ease-out forwards;
+}
+@keyframes spark{from{transform:scale(.2);opacity:1}to{transform:scale(5);opacity:0}}
+@media(max-width:1000px){.links{gap:9px}.links a{font-size:11px}.class-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:700px){
  .topbar .container{justify-content:center;text-align:center}
- .menu{display:block}
- .nav{min-height:70px}
- .brand{font-size:13px}
- .brand img{width:46px;height:46px}
+ .menu{display:block}.nav{min-height:70px}.brand{font-size:13px}.brand img{width:46px;height:46px}
  .links{display:none;position:absolute;top:70px;left:0;right:0;background:white;padding:15px 5%;box-shadow:0 8px 15px #0001;flex-direction:column;align-items:stretch}
- .links.open{display:flex}
- .links a{padding:10px;border-bottom:1px solid #eee;font-size:14px}
- .hero{padding:50px 0}
- .hero-grid,.welcome-grid,.about-grid{grid-template-columns:1fr}
- .hero-photo img{height:240px}
- .facts-grid{grid-template-columns:repeat(2,1fr);gap:12px}
- .fact:nth-child(2){border:0}
- .shortcut-grid,.activity-grid{grid-template-columns:1fr}
- .class-grid{grid-template-columns:repeat(2,1fr)}
- .gallery-grid{grid-template-columns:repeat(2,1fr)}
- .gallery-grid img{height:150px}
- .about-image img{height:240px}
- .footer-grid{grid-template-columns:1fr}
- .staff-grid{grid-template-columns:repeat(2,1fr)}
- .staff-card img{height:250px}
- .letter-grid{grid-template-columns:repeat(5,1fr)}
- .planet-grid{grid-template-columns:repeat(2,1fr)}
- .section{padding:52px 0}
- .activity-panel{padding:17px}
+ .links.open{display:flex}.links a{padding:10px;border-bottom:1px solid #eee;font-size:14px}
+ .hero{padding:50px 0}.hero-grid,.welcome-grid,.about-grid{grid-template-columns:1fr}.hero-photo img{height:240px}
+ .facts-grid{grid-template-columns:repeat(2,1fr);gap:12px}.fact:nth-child(2){border:0}
+ .shortcut-grid,.activity-grid{grid-template-columns:1fr}.class-grid{grid-template-columns:repeat(2,1fr)}
+ .gallery-grid{grid-template-columns:repeat(2,1fr)}.gallery-grid img{height:150px}
+ .about-image img{height:240px}.footer-grid{grid-template-columns:1fr}
+ .staff-grid{grid-template-columns:repeat(2,1fr)}.staff-card img{height:170px}
+ .letter-grid{grid-template-columns:repeat(5,1fr)}.planet-grid{grid-template-columns:repeat(2,1fr)}
+ .section{padding:52px 0}.activity-panel{padding:17px}
 }
-
-@media(max-width:380px){
- .hero h1{font-size:35px}
- .staff-grid{grid-template-columns:1fr}
- .staff-card img{height:280px}
-}
+@media(max-width:380px){.hero h1{font-size:35px}.staff-card img{height:140px}}
 </style>
 </head>
 
-<body>
+<body class="locked">
+
+<!-- LAUNCH INTRO -->
+<div id="launchScreen">
+ <div class="launch-content">
+  <img class="launch-logo" src="school%20logo.jpeg" alt="School Logo">
+  <div class="launch-small">A LEGACY OF LEARNING SINCE 1927</div>
+  <h1>Welcome to<br><span>Kolavalloor West LP School</span></h1>
+  <p>Celebrating a Century of Learning · 1927 – 2027</p>
+  <button id="launchButton" onclick="startCelebration()">🚀 LAUNCH</button>
+ </div>
+</div>
+
+<!-- CELEBRATION SCREEN -->
+<div id="celebration">
+ <div class="greeting-content">
+  <div style="font-size:55px">🎉 ✨ 🎊</div>
+  <h2>WELCOME!</h2>
+  <h3>Kolavalloor West LP School</h3>
+  <p>A Century of Learning, Memories and Dreams</p>
+  <p style="color:#f5d58d;font-weight:bold;margin-top:12px">1927 – 2027</p>
+  <button onclick="enterWebsite()">ENTER WEBSITE →</button>
+ </div>
+</div>
+
 <div class="topbar"><div class="container">
 <span>📍 Cheruparamba, Kerala | Panoor Sub District</span>
 <span>☎ 9496420007 | kolavalloorwestlpschool@gmail.com</span>
@@ -201,7 +243,6 @@ footer p,footer a{font-size:13px;color:#d0dfd8}
 <a href="#activities">Activities</a><a href="#updates">Updates</a><a href="#gallery">Gallery</a>
 <a href="#" onclick="showView('staffView');return false">Our Staff</a>
 <a href="#" onclick="showView('admissionView');return false">Admission</a>
-<a href="cm-kids/" class="portal-nav">CM Kids</a>
 <a href="#contact">Contact</a>
 </nav>
 </div>
@@ -216,8 +257,7 @@ footer p,footer a{font-size:13px;color:#d0dfd8}
 <div class="eyebrow" style="color:#f2ce7d">A legacy of learning since 1927</div>
 <h1>Rooted in Heritage,<br><span>Shaping Tomorrow.</span></h1>
 <p>Welcome to Kolavalloor West LP School — a place where young minds discover, explore, create and grow with confidence.</p>
-<a href="cm-kids/" class="btn primary">CM Kids Portal →</a>
-<a href="#about" class="btn" style="color:white">Discover Our School →</a>
+<a href="#about" class="btn primary">Discover Our School →</a>
 <a href="#" class="btn" style="border:1px solid white;color:white;margin-left:5px" onclick="showView('admissionView');return false">Admission</a>
 </div>
 <div class="hero-photo">
@@ -227,55 +267,37 @@ footer p,footer a{font-size:13px;color:#d0dfd8}
 </div>
 </section>
 
-<div class="container facts">
-<div class="facts-grid">
+<div class="container facts"><div class="facts-grid">
 <div class="fact"><strong>1927</strong><span>Established</span></div>
 <div class="fact"><strong>100</strong><span>Years of Legacy</span></div>
 <div class="fact"><strong>1–5</strong><span>Primary Classes</span></div>
 <div class="fact"><strong>∞</strong><span>Possibilities to Grow</span></div>
-</div>
-</div>
+</div></div>
 
-<section class="section">
-<div class="container welcome-grid">
-<div class="welcome-card">
-<div style="font-size:32px">🌿</div><div class="eyebrow">A warm welcome</div>
-<h2>Welcome to Our School!</h2>
-<p>Every child is special. We create a caring and joyful learning environment where every child gets the opportunity to learn, participate and shine.</p>
-</div>
-<div class="thought-card">
-<div class="eyebrow" style="color:#f2ce7d">Thought for the Day</div>
-<h3 id="dailyQuote">Education is the key to unlocking the world.</h3>
-<p id="quoteAuthor">— Nelson Mandela</p><small>✨ A new thought every day</small>
-</div>
-</div>
-</section>
+<section class="section"><div class="container welcome-grid">
+<div class="welcome-card"><div style="font-size:32px">🌿</div><div class="eyebrow">A warm welcome</div>
+<h2>Welcome to Our School!</h2><p>Every child is special. We create a caring and joyful learning environment where every child gets the opportunity to learn, participate and shine.</p></div>
+<div class="thought-card"><div class="eyebrow" style="color:#f2ce7d">Thought for the Day</div>
+<h3 id="dailyQuote">Education is the key to unlocking the world.</h3><p id="quoteAuthor">— Nelson Mandela</p><small>✨ A new thought every day</small></div>
+</div></section>
 
-<section class="section">
-<div class="container">
+<section class="section"><div class="container">
 <div class="heading"><div class="eyebrow">Explore our school</div><h2>Everything in One Place</h2></div>
 <div class="shortcut-grid">
 <div class="shortcut"><div class="emoji">📚</div><h3>Our Academics</h3><p>Explore class-wise learning activities and interactive educational games.</p><a class="text-link" href="#academics">Explore Classes →</a></div>
 <div class="shortcut"><div class="emoji">👩‍🏫</div><h3>Our Staff</h3><p>Meet the teachers and staff members who guide our children.</p><a class="text-link" href="#" onclick="showView('staffView');return false">Meet Our Team →</a></div>
 <div class="shortcut"><div class="emoji">🎒</div><h3>Admission</h3><p>Find admission information and contact the school.</p><a class="text-link" href="#" onclick="showView('admissionView');return false">Admission Details →</a></div>
-</div>
-</div>
-</section>
+</div></div></section>
 
-<section class="section" id="about">
-<div class="container about-grid">
+<section class="section" id="about"><div class="container about-grid">
 <div class="about-image"><img src="School%20building%20new.JPG" alt="Our School"></div>
-<div class="about-copy">
-<div class="eyebrow">About our institution</div><h2>A Century of Learning and Memories</h2>
+<div class="about-copy"><div class="eyebrow">About our institution</div><h2>A Century of Learning and Memories</h2>
 <p>Established in 1927, Kolavalloor West LP School has been part of the educational journey of generations. Our school continues to nurture young learners through care, creativity and meaningful learning.</p>
 <p>We believe education is not just about textbooks. It is about building confidence, values, curiosity and a love for learning.</p>
 <div class="points"><div class="point">✓ Child-centred Learning</div><div class="point">✓ Caring Environment</div><div class="point">✓ Creative Activities</div><div class="point">✓ Community Partnership</div></div>
-</div>
-</div>
-</section>
+</div></div></section>
 
-<section class="section academics" id="academics">
-<div class="container">
+<section class="section academics" id="academics"><div class="container">
 <div class="heading"><div class="eyebrow">Learn · Explore · Grow</div><h2>Interactive Learning Zone</h2><p>Choose your class and enjoy activities designed for young learners.</p></div>
 <div class="class-grid">
 <div class="class-card"><div class="class-number">01</div><h3>Class 1</h3><p>Alphabet & Phonics</p><button class="btn green-btn" onclick="openActivity(1)">Start Learning</button></div>
@@ -283,12 +305,9 @@ footer p,footer a{font-size:13px;color:#d0dfd8}
 <div class="class-card"><div class="class-number">03</div><h3>Class 3</h3><p>Number Matching</p><button class="btn green-btn" onclick="openActivity(3)">Start Learning</button></div>
 <div class="class-card"><div class="class-number">04</div><h3>Class 4</h3><p>Maths & Science</p><button class="btn green-btn" onclick="openActivity(4)">Start Learning</button></div>
 <div class="class-card"><div class="class-number">05</div><h3>Class 5</h3><p>Quiz & Reasoning</p><button class="btn green-btn" onclick="openActivity(5)">Start Learning</button></div>
-</div>
-</div>
-</section>
+</div></div></section>
 
-<section class="section" id="activities">
-<div class="container">
+<section class="section" id="activities"><div class="container">
 <div class="heading"><div class="eyebrow">Beyond the classroom</div><h2>Learning Through Activities</h2></div>
 <div class="activity-grid">
 <div class="activity-card"><div style="font-size:28px">🎨</div><h3>Arts & Creativity</h3><p>Drawing, painting, craft and cultural programmes that encourage imagination.</p></div>
@@ -297,42 +316,31 @@ footer p,footer a{font-size:13px;color:#d0dfd8}
 <div class="activity-card"><div style="font-size:28px">🌱</div><h3>Nature & Environment</h3><p>School garden and environmental activities.</p></div>
 <div class="activity-card"><div style="font-size:28px">🔬</div><h3>Science & Discovery</h3><p>Simple experiments, observation and hands-on learning.</p></div>
 <div class="activity-card"><div style="font-size:28px">🤝</div><h3>Community Connect</h3><p>Programmes that bring children, families and community together.</p></div>
-</div>
-</div>
-</section>
+</div></div></section>
 
-<section class="section updates" id="updates">
-<div class="container">
+<section class="section updates" id="updates"><div class="container">
 <div class="heading"><div class="eyebrow">What's happening</div><h2>School News & Updates</h2></div>
 <div class="update-list">
 <div class="update"><div class="update-date">2027</div><div><h3>Centenary Celebration</h3><p>Celebrating 100 years of learning and memories — 1927 to 2027.</p></div></div>
 <div class="update"><div class="update-date">NEWS</div><div><h3>School Activities</h3><p>Updates about classroom activities, celebrations and student achievements.</p></div></div>
 <div class="update"><div class="update-date">INFO</div><div><h3>Admission Enquiries</h3><p>Contact the school for information about admission and activities.</p></div></div>
-</div>
-</div>
-</section>
+</div></div></section>
 
-<section class="section" id="gallery">
-<div class="container">
+<section class="section" id="gallery"><div class="container">
 <div class="heading"><div class="eyebrow">Our memories</div><h2>School Gallery</h2></div>
 <div class="gallery-grid">
 <img src="School%20building%20new.JPG" alt="School building">
 <img src="school%20logo.jpeg" alt="School logo">
 <img src="School%20building%20new.JPG" alt="School campus">
-</div>
-</div>
-</section>
+</div></div></section>
 
-<section class="section" id="contact">
-<div class="container">
+<section class="section" id="contact"><div class="container">
 <div class="heading"><div class="eyebrow">Get in touch</div><h2>Contact Our School</h2></div>
 <div class="shortcut-grid">
 <div class="shortcut"><div class="emoji">📍</div><h3>Address</h3><p>Kolavalloor West LP School, Cheruparamba, Kerala – 670693.</p></div>
 <div class="shortcut"><div class="emoji">☎️</div><h3>Call Us</h3><p>For school-related enquiries.</p><a class="text-link" href="tel:9496420007">9496420007 →</a></div>
 <div class="shortcut"><div class="emoji">✉️</div><h3>Email Us</h3><p>Send your queries to our school.</p><a class="text-link" href="mailto:kolavalloorwestlpschool@gmail.com">Send Email →</a></div>
-</div>
-</div>
-</section>
+</div></div></section>
 </main>
 
 <!-- STAFF VIEW -->
@@ -363,8 +371,7 @@ footer p,footer a{font-size:13px;color:#d0dfd8}
 <div class="staff-card"><img src="shahina.jpeg" alt="Shahina"><div class="staff-info"><h3>SHAHINA</h3><p>KG Teacher</p><a href="tel:7034882824">☎ 7034882824</a></div></div>
 <div class="staff-card"><img src="jimna.jpeg" alt="Jimna"><div class="staff-info"><h3>JIMNA</h3><p>KG Teacher</p><a href="tel:8304818441">☎ 8304818441</a></div></div>
 </div>
-</div>
-</section>
+</div></section>
 
 <!-- ADMISSION VIEW -->
 <section class="full-view" id="admissionView">
@@ -375,9 +382,7 @@ footer p,footer a{font-size:13px;color:#d0dfd8}
 <div class="shortcut"><div class="emoji">📝</div><h3>Admission Enquiry</h3><p>Contact the school to know about admission procedures and availability.</p><a class="btn green-btn" href="tel:9496420007">Call School</a></div>
 <div class="shortcut"><div class="emoji">📍</div><h3>Visit Our School</h3><p>Cheruparamba, Kerala – 670693.</p><a class="text-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Kolavalloor+West+LP+School+Cheruparamba+Kerala">Find Location →</a></div>
 <div class="shortcut"><div class="emoji">💬</div><h3>WhatsApp Enquiry</h3><p>Send a message to the school for further information.</p><a class="btn green-btn" target="_blank" rel="noopener" href="https://wa.me/919207275335">WhatsApp Us</a></div>
-</div>
-</div>
-</section>
+</div></div></section>
 
 <!-- LEARNING VIEW -->
 <section class="full-view" id="learningView">
@@ -385,21 +390,53 @@ footer p,footer a{font-size:13px;color:#d0dfd8}
 <div class="view-content">
 <div class="activity-banner"><div class="eyebrow" style="color:#f2ce7d">KOLAVALLOOR WEST LP SCHOOL</div><h2 id="activityTitle">Learning Activity</h2><p id="activitySubtitle">Learn, practise and enjoy!</p></div>
 <div id="activityContent"></div>
-</div>
-</section>
+</div></section>
 
-<footer>
-<div class="container">
+<footer><div class="container">
 <div class="footer-grid">
 <div><h3>Kolavalloor West LP School</h3><p>Rooted in Heritage, Shaping Tomorrow.</p><p>Celebrating 100 years of learning — 1927–2027.</p></div>
 <div><h3>Quick Links</h3><p><a href="#about">About Us</a></p><p><a href="#academics">Academics</a></p><p><a href="#activities">Activities</a></p><p><a href="#" onclick="showView('staffView');return false">Our Staff</a></p></div>
 <div><h3>Contact</h3><p>Cheruparamba, Kerala – 670693</p><p>Phone: 9496420007</p><p>Email: kolavalloorwestlpschool@gmail.com</p><p>WhatsApp: 9207275335</p></div>
 </div>
 <div class="footer-bottom">© 2027 Kolavalloor West LP School. All Rights Reserved.</div>
-</div>
-</footer>
+</div></footer>
 
 <script>
+/* LAUNCH AND CELEBRATION */
+function startCelebration(){
+ const launch=document.getElementById("launchScreen");
+ launch.classList.add("leaving");
+ const celebration=document.getElementById("celebration");
+ celebration.classList.add("show");
+ createConfetti();
+ setTimeout(()=>{launch.style.display="none";},1000);
+}
+function createConfetti(){
+ const celebration=document.getElementById("celebration");
+ for(let i=0;i<100;i++){
+  const piece=document.createElement("span");
+  piece.className="confetti";
+  piece.style.left=Math.random()*100+"%";
+  piece.style.animationDelay=Math.random()*2+"s";
+  piece.style.background=["#f5d58d","#ffffff","#65c9a2","#e77c65","#80b9e8"][Math.floor(Math.random()*5)];
+  piece.style.transform="rotate("+Math.random()*360+"deg)";
+  celebration.appendChild(piece);
+ }
+ for(let i=0;i<16;i++){
+  const spark=document.createElement("span");
+  spark.className="spark";
+  spark.style.left=Math.random()*100+"%";
+  spark.style.top=Math.random()*100+"%";
+  spark.style.animationDelay=Math.random()+"s";
+  celebration.appendChild(spark);
+ }
+}
+function enterWebsite(){
+ document.getElementById("celebration").classList.remove("show");
+ document.body.classList.remove("locked");
+}
+
+/* NAVIGATION */
 const menuToggle=document.getElementById("menuToggle");
 const navLinks=document.getElementById("navLinks");
 menuToggle.addEventListener("click",()=>{
@@ -410,6 +447,7 @@ navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
  navLinks.classList.remove("open");menuToggle.textContent="☰";
 }));
 
+/* DAILY THOUGHT */
 const thoughts=[
 ["Education is the key to unlocking the world.","Nelson Mandela"],
 ["Believe you can and you are halfway there.","Theodore Roosevelt"],
@@ -432,7 +470,6 @@ function hideViews(){
  selectedNumber=null;
  if("speechSynthesis" in window)window.speechSynthesis.cancel();
 }
-
 function speakText(text){
  if(!("speechSynthesis" in window)){alert("Speech is not supported in this browser.");return;}
  speechSynthesis.cancel();
