@@ -5,9 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kolavalloor West LP School</title>
-
 <style>
-:root{--green:#174f43;--green2:#286b59;--gold:#d7a94b;--cream:#f7f5ee;--ink:#20312d;--muted:#687873}
+:root{
+ --green:#174f43;--green2:#286b59;--gold:#d7a94b;
+ --cream:#f7f5ee;--ink:#20312d;--muted:#687873;
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{font-family:Arial,sans-serif;background:#fbfcfa;color:var(--ink);line-height:1.6}
@@ -33,6 +35,7 @@ header{position:sticky;top:0;z-index:1000;background:white;box-shadow:0 3px 15px
 .links{display:flex;gap:16px;align-items:center}
 .links a{font-size:13px;font-weight:700;color:#42534d}
 .links a:hover{color:var(--green2)}
+.links .portal-nav{color:var(--green);background:#f9edcc;padding:8px 10px;border-radius:8px;white-space:nowrap}
 .menu{display:none;border:0;background:var(--green);color:white;padding:10px 14px;border-radius:9px}
 .century{text-align:center;background:#173f36;color:white;padding:10px;font-weight:800;letter-spacing:1px;font-size:13px}
 .century span{color:#f2ce7d}
@@ -88,6 +91,8 @@ header{position:sticky;top:0;z-index:1000;background:white;box-shadow:0 3px 15px
 .update p{font-size:12px;color:var(--muted)}
 .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .gallery-grid img{width:100%;height:220px;object-fit:cover;border-radius:16px}
+
+/* Full-screen views */
 .full-view{display:none;position:fixed;inset:0;z-index:2000;background:#f8faf8;overflow-y:auto}
 .full-view.active{display:block}
 .view-header{position:sticky;top:0;z-index:5;background:white;padding:14px 4%;display:flex;align-items:center;gap:15px;box-shadow:0 3px 15px #0001}
@@ -96,7 +101,13 @@ header{position:sticky;top:0;z-index:1000;background:white;box-shadow:0 3px 15px
 .view-content{width:min(1050px,92%);margin:28px auto 60px}
 .staff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .staff-card{background:white;border:1px solid #e8eeea;border-radius:18px;overflow:hidden}
-.staff-card img{width:100%;height:220px;object-fit:cover;object-position:top;background:#eaf0ec}
+.staff-card img{
+ width:100%;height:260px;display:block;
+ object-fit:cover;object-position:center 18%;
+ background:#f1f4f1;
+}
+/* Special portrait positioning for these two staff photos */
+.staff-card img.face-focus{object-position:center 12%}
 .staff-info{text-align:center;padding:15px}
 .staff-info h3{font-size:15px;color:var(--green)}
 .staff-info p{font-size:13px;color:var(--muted)}
@@ -108,6 +119,7 @@ header{position:sticky;top:0;z-index:1000;background:white;box-shadow:0 3px 15px
 .feedback{background:#edf5ef;border-radius:12px;padding:13px;color:var(--green);font-weight:700;margin-top:14px;min-height:45px}
 .action{border:0;background:var(--green);color:white;padding:12px 17px;border-radius:11px;font-weight:800;margin:5px}
 .action.light{background:#e8f2ec;color:var(--green)}
+.action:disabled{opacity:.5;cursor:not-allowed}
 .letter-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin:16px 0}
 .letter{background:#edf4ef;border:2px solid transparent;border-radius:12px;padding:14px 4px;color:var(--green);font-size:20px;font-weight:900}
 .letter.selected{background:var(--green);color:white}
@@ -115,7 +127,7 @@ header{position:sticky;top:0;z-index:1000;background:white;box-shadow:0 3px 15px
 .choice{background:#edf4ef;border:2px solid #dce8df;color:var(--green);padding:15px 8px;border-radius:12px;font-weight:800}
 .choice.correct{background:#d8f1df;color:var(--green)}
 .choice.wrong{background:#ffe4e1;color:#8d3027}
-.choice:disabled{opacity:1}
+.choice:disabled{cursor:default;opacity:1}
 .score{background:#fff6df;color:#71521a;padding:12px;border-radius:11px;font-weight:800;margin:12px 0}
 .planet-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .planet{background:#edf4ef;border-radius:12px;padding:15px;text-align:center;color:var(--green);font-weight:800}
@@ -128,101 +140,101 @@ footer h3{color:white;margin-bottom:10px}
 footer p,footer a{font-size:13px;color:#d0dfd8}
 .footer-bottom{text-align:center;border-top:1px solid #ffffff25;margin-top:25px;padding-top:17px;font-size:12px}
 
-/* WELCOME LAUNCH SCREEN */
+/* LAUNCH INTRO */
 #launchScreen{
  position:fixed;inset:0;z-index:9999;
  display:flex;align-items:center;justify-content:center;
- text-align:center;padding:20px;
- color:white;
- background:radial-gradient(circle at top,#367b68,#092d25 75%);
+ text-align:center;color:white;overflow:hidden;
+ background:radial-gradient(circle at center,#286b59 0%,#123c32 55%,#071f1a 100%);
 }
-.launch-content{position:relative;z-index:2;max-width:700px}
-.launch-logo{
- width:110px;height:110px;object-fit:contain;
- background:white;border-radius:50%;padding:10px;
- margin-bottom:20px;box-shadow:0 0 35px #ffffff55;
+#launchScreen.hidden{display:none}
+.launch-content{position:relative;z-index:3;width:min(650px,90%);padding:25px}
+.launch-logo{width:105px;height:105px;object-fit:contain;background:white;border-radius:50%;padding:10px;margin-bottom:18px}
+.launch-content .eyebrow{color:#f2ce7d}
+.launch-content h1{font-size:clamp(30px,6vw,54px);line-height:1.15;margin:16px 0}
+.launch-content h1 span{color:#f5ce7a}
+.launch-content p{color:#e1eee8;margin-bottom:25px}
+.launch-button{
+ border:0;border-radius:50px;padding:16px 35px;
+ background:linear-gradient(135deg,#f8d77f,#d7a94b);
+ color:#173f36;font-size:18px;font-weight:900;
+ box-shadow:0 8px 30px #0005;transition:.2s;
 }
-.launch-small{letter-spacing:4px;color:#f5d58d;font-size:12px;font-weight:bold}
-.launch-content h1{
- font-size:clamp(32px,7vw,65px);line-height:1.15;
- margin:18px 0;color:#fff;
+.launch-button:hover{transform:scale(1.06)}
+.launch-note{display:block;color:#d0e2d8;font-size:12px;margin-top:16px}
+.firework{
+ position:absolute;width:8px;height:8px;border-radius:50%;
+ background:#ffd978;box-shadow:0 0 15px 5px #ffd978;
+ animation:burst 2.5s ease-out infinite;
 }
-.launch-content h1 span{color:#f5d58d}
-.launch-content p{font-size:17px;color:#e2eee8;margin-bottom:28px}
-#launchButton{
- border:0;border-radius:50px;padding:16px 42px;
- background:linear-gradient(135deg,#ffe49c,#d7a94b);
- color:#173f36;font-size:19px;font-weight:900;
- box-shadow:0 8px 30px #0005;
- transition:.25s;
+.firework:nth-child(1){left:15%;top:25%;animation-delay:0s}
+.firework:nth-child(2){left:80%;top:22%;animation-delay:.8s}
+.firework:nth-child(3){left:70%;top:75%;animation-delay:1.4s}
+.firework:nth-child(4){left:25%;top:78%;animation-delay:1.9s}
+@keyframes burst{
+ 0%{transform:scale(.2);opacity:0}
+ 20%{transform:scale(1);opacity:1}
+ 65%{transform:scale(2.5);opacity:.8;box-shadow:0 0 0 12px #ffd97833,0 0 0 25px #ffd97822,0 0 30px 12px #ffd978}
+ 100%{transform:scale(3);opacity:0}
 }
-#launchButton:hover{transform:scale(1.07)}
-#launchScreen.leaving{animation:launchOut 1s forwards}
-@keyframes launchOut{to{opacity:0;visibility:hidden;transform:scale(1.08)}}
-#celebration{
- position:fixed;inset:0;z-index:10000;display:none;
- align-items:center;justify-content:center;text-align:center;
- padding:20px;background:#092d25ed;color:white;overflow:hidden;
-}
-#celebration.show{display:flex}
-.greeting-content{position:relative;z-index:3;animation:greetIn 1s ease both}
-.greeting-content h2{font-size:clamp(30px,6vw,58px);color:#f5d58d;line-height:1.2}
-.greeting-content h3{font-size:clamp(21px,4vw,34px);margin:15px 0}
-.greeting-content p{color:#e2eee8;font-size:17px}
-.greeting-content button{margin-top:25px;border:1px solid #f5d58d;background:transparent;color:white;border-radius:30px;padding:13px 25px;font-weight:bold}
-@keyframes greetIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
 .confetti{
- position:absolute;top:-20px;width:9px;height:15px;
- animation:fall 3.5s linear forwards;opacity:.95;
+ position:absolute;top:-20px;width:7px;height:13px;
+ background:#f4cf75;animation:fall 4s linear infinite;
 }
-@keyframes fall{to{transform:translateY(110vh) rotate(900deg);opacity:.1}}
-.spark{
- position:absolute;width:7px;height:7px;border-radius:50%;
- background:#ffe49c;box-shadow:0 0 18px 7px #ffd36a;
- animation:spark 1.2s ease-out forwards;
+.confetti:nth-of-type(2n){background:#fff}
+.confetti:nth-of-type(3n){background:#7ed6b0}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+@media(max-width:1000px){
+ .links{gap:9px}.links a{font-size:11px}
+ .class-grid{grid-template-columns:repeat(3,1fr)}
 }
-@keyframes spark{from{transform:scale(.2);opacity:1}to{transform:scale(5);opacity:0}}
-@media(max-width:1000px){.links{gap:9px}.links a{font-size:11px}.class-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:700px){
  .topbar .container{justify-content:center;text-align:center}
- .menu{display:block}.nav{min-height:70px}.brand{font-size:13px}.brand img{width:46px;height:46px}
+ .menu{display:block}.nav{min-height:70px}
+ .brand{font-size:13px}.brand img{width:46px;height:46px}
  .links{display:none;position:absolute;top:70px;left:0;right:0;background:white;padding:15px 5%;box-shadow:0 8px 15px #0001;flex-direction:column;align-items:stretch}
- .links.open{display:flex}.links a{padding:10px;border-bottom:1px solid #eee;font-size:14px}
- .hero{padding:50px 0}.hero-grid,.welcome-grid,.about-grid{grid-template-columns:1fr}.hero-photo img{height:240px}
- .facts-grid{grid-template-columns:repeat(2,1fr);gap:12px}.fact:nth-child(2){border:0}
- .shortcut-grid,.activity-grid{grid-template-columns:1fr}.class-grid{grid-template-columns:repeat(2,1fr)}
- .gallery-grid{grid-template-columns:repeat(2,1fr)}.gallery-grid img{height:150px}
- .about-image img{height:240px}.footer-grid{grid-template-columns:1fr}
- .staff-grid{grid-template-columns:repeat(2,1fr)}.staff-card img{height:170px}
- .letter-grid{grid-template-columns:repeat(5,1fr)}.planet-grid{grid-template-columns:repeat(2,1fr)}
- .section{padding:52px 0}.activity-panel{padding:17px}
+ .links.open{display:flex}
+ .links a{padding:10px;border-bottom:1px solid #eee;font-size:14px}
+ .hero{padding:50px 0}
+ .hero-grid,.welcome-grid,.about-grid{grid-template-columns:1fr}
+ .hero-photo img{height:240px}
+ .facts-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+ .fact:nth-child(2){border:0}
+ .shortcut-grid,.activity-grid{grid-template-columns:1fr}
+ .class-grid{grid-template-columns:repeat(2,1fr)}
+ .gallery-grid{grid-template-columns:repeat(2,1fr)}
+ .gallery-grid img{height:150px}
+ .about-image img{height:240px}
+ .footer-grid{grid-template-columns:1fr}
+ .staff-grid{grid-template-columns:repeat(2,1fr)}
+ .staff-card img{height:240px}
+ .letter-grid{grid-template-columns:repeat(5,1fr)}
+ .planet-grid{grid-template-columns:repeat(2,1fr)}
+ .section{padding:52px 0}
+ .activity-panel{padding:17px}
 }
-@media(max-width:380px){.hero h1{font-size:35px}.staff-card img{height:140px}}
+@media(max-width:380px){
+ .hero h1{font-size:35px}
+ .staff-grid{grid-template-columns:1fr}
+ .staff-card img{height:280px}
+}
 </style>
 </head>
 
 <body class="locked">
 
-<!-- LAUNCH INTRO -->
+<!-- LAUNCH SCREEN -->
 <div id="launchScreen">
+ <div class="firework"></div><div class="firework"></div>
+ <div class="firework"></div><div class="firework"></div>
  <div class="launch-content">
-  <img class="launch-logo" src="school%20logo.jpeg" alt="School Logo">
-  <div class="launch-small">A LEGACY OF LEARNING SINCE 1927</div>
+  <img class="launch-logo" src="school%20logo.jpeg" alt="Kolavalloor West LP School Logo">
+  <div class="eyebrow">A Century of Learning · 1927–2027</div>
   <h1>Welcome to<br><span>Kolavalloor West LP School</span></h1>
-  <p>Celebrating a Century of Learning · 1927 – 2027</p>
-  <button id="launchButton" onclick="startCelebration()">🚀 LAUNCH</button>
- </div>
-</div>
-
-<!-- CELEBRATION SCREEN -->
-<div id="celebration">
- <div class="greeting-content">
-  <div style="font-size:55px">🎉 ✨ 🎊</div>
-  <h2>WELCOME!</h2>
-  <h3>Kolavalloor West LP School</h3>
-  <p>A Century of Learning, Memories and Dreams</p>
-  <p style="color:#f5d58d;font-weight:bold;margin-top:12px">1927 – 2027</p>
-  <button onclick="enterWebsite()">ENTER WEBSITE →</button>
+  <p>Celebrating a century of knowledge, memories and dreams.</p>
+  <button class="launch-button" onclick="enterWebsite()">🚀 LAUNCH WEBSITE</button>
+  <span class="launch-note">Click to enter our school website</span>
  </div>
 </div>
 
@@ -237,12 +249,13 @@ footer p,footer a{font-size:13px;color:#d0dfd8}
 <img src="school%20logo.jpeg" alt="School Logo">
 <span>KOLAVALLOOR WEST LP SCHOOL<small>Learning Today · Leading Tomorrow</small></span>
 </a>
-<button class="menu" id="menuToggle">☰</button>
+<button class="menu" id="menuToggle" aria-label="Open menu">☰</button>
 <nav class="links" id="navLinks">
 <a href="#home">Home</a><a href="#about">About</a><a href="#academics">Academics</a>
 <a href="#activities">Activities</a><a href="#updates">Updates</a><a href="#gallery">Gallery</a>
 <a href="#" onclick="showView('staffView');return false">Our Staff</a>
 <a href="#" onclick="showView('admissionView');return false">Admission</a>
+<a href="cm-kids/" class="portal-nav">CM Kids</a>
 <a href="#contact">Contact</a>
 </nav>
 </div>
@@ -257,7 +270,8 @@ footer p,footer a{font-size:13px;color:#d0dfd8}
 <div class="eyebrow" style="color:#f2ce7d">A legacy of learning since 1927</div>
 <h1>Rooted in Heritage,<br><span>Shaping Tomorrow.</span></h1>
 <p>Welcome to Kolavalloor West LP School — a place where young minds discover, explore, create and grow with confidence.</p>
-<a href="#about" class="btn primary">Discover Our School →</a>
+<a href="cm-kids/" class="btn primary">CM Kids Portal →</a>
+<a href="#about" class="btn" style="color:white">Discover Our School →</a>
 <a href="#" class="btn" style="border:1px solid white;color:white;margin-left:5px" onclick="showView('admissionView');return false">Admission</a>
 </div>
 <div class="hero-photo">
@@ -275,10 +289,16 @@ footer p,footer a{font-size:13px;color:#d0dfd8}
 </div></div>
 
 <section class="section"><div class="container welcome-grid">
-<div class="welcome-card"><div style="font-size:32px">🌿</div><div class="eyebrow">A warm welcome</div>
-<h2>Welcome to Our School!</h2><p>Every child is special. We create a caring and joyful learning environment where every child gets the opportunity to learn, participate and shine.</p></div>
-<div class="thought-card"><div class="eyebrow" style="color:#f2ce7d">Thought for the Day</div>
-<h3 id="dailyQuote">Education is the key to unlocking the world.</h3><p id="quoteAuthor">— Nelson Mandela</p><small>✨ A new thought every day</small></div>
+<div class="welcome-card">
+<div style="font-size:32px">🌿</div><div class="eyebrow">A warm welcome</div>
+<h2>Welcome to Our School!</h2>
+<p>Every child is special. We create a caring and joyful learning environment where every child gets the opportunity to learn, participate and shine.</p>
+</div>
+<div class="thought-card">
+<div class="eyebrow" style="color:#f2ce7d">Thought for the Day</div>
+<h3 id="dailyQuote">Education is the key to unlocking the world.</h3>
+<p id="quoteAuthor">— Nelson Mandela</p><small>✨ A new thought every day</small>
+</div>
 </div></section>
 
 <section class="section"><div class="container">
@@ -291,11 +311,13 @@ footer p,footer a{font-size:13px;color:#d0dfd8}
 
 <section class="section" id="about"><div class="container about-grid">
 <div class="about-image"><img src="School%20building%20new.JPG" alt="Our School"></div>
-<div class="about-copy"><div class="eyebrow">About our institution</div><h2>A Century of Learning and Memories</h2>
+<div class="about-copy">
+<div class="eyebrow">About our institution</div><h2>A Century of Learning and Memories</h2>
 <p>Established in 1927, Kolavalloor West LP School has been part of the educational journey of generations. Our school continues to nurture young learners through care, creativity and meaningful learning.</p>
 <p>We believe education is not just about textbooks. It is about building confidence, values, curiosity and a love for learning.</p>
 <div class="points"><div class="point">✓ Child-centred Learning</div><div class="point">✓ Caring Environment</div><div class="point">✓ Creative Activities</div><div class="point">✓ Community Partnership</div></div>
-</div></div></section>
+</div>
+</div></section>
 
 <section class="section academics" id="academics"><div class="container">
 <div class="heading"><div class="eyebrow">Learn · Explore · Grow</div><h2>Interactive Learning Zone</h2><p>Choose your class and enjoy activities designed for young learners.</p></div>
@@ -350,14 +372,14 @@ footer p,footer a{font-size:13px;color:#d0dfd8}
 <div class="heading"><div class="eyebrow">The people behind our school</div><h2>Meet Our Teachers</h2></div>
 <h3 style="color:#174f43;margin:20px 0">Headmaster</h3>
 <div class="staff-grid">
-<div class="staff-card"><img src="kp-rajesh.jpeg" alt="KP Rajesh"><div class="staff-info"><h3>KP RAJESH</h3><p>Headmaster</p><a href="tel:9496420007">☎ 9496420007</a></div></div>
+<div class="staff-card"><img class="face-focus" src="kp-rajesh.jpeg" alt="KP Rajesh"><div class="staff-info"><h3>KP RAJESH</h3><p>Headmaster</p><a href="tel:9496420007">☎ 9496420007</a></div></div>
 </div>
 <h3 style="color:#174f43;margin:30px 0 15px">Class Teachers</h3>
 <div class="staff-grid">
 <div class="staff-card"><img src="soumya-balan.jpeg" alt="Soumya Balan"><div class="staff-info"><h3>SOUMYA BALAN</h3><p>Class 1</p><a href="tel:9495468066">☎ 9495468066</a></div></div>
 <div class="staff-card"><img src="bindhu-k.jpeg" alt="Bindhu K"><div class="staff-info"><h3>BINDHU K</h3><p>Class 2</p><a href="tel:8943474179">☎ 8943474179</a></div></div>
 <div class="staff-card"><img src="gayathri-mv.jpeg" alt="Gayathri MV"><div class="staff-info"><h3>GAYATHRI MV</h3><p>Class 3A</p><a href="tel:9745476523">☎ 9745476523</a></div></div>
-<div class="staff-card"><img src="anugraha-bhaskar.jpeg" alt="Anugraha Bhaskar"><div class="staff-info"><h3>ANUGRAHA BHASKAR</h3><p>Class 3B</p><a href="tel:7902464408">☎ 7902464408</a></div></div>
+<div class="staff-card"><img class="face-focus" src="anugraha-bhaskar.jpeg" alt="Anugraha Bhaskar"><div class="staff-info"><h3>ANUGRAHA BHASKAR</h3><p>Class 3B</p><a href="tel:7902464408">☎ 7902464408</a></div></div>
 <div class="staff-card"><img src="sravan-vp.jpeg" alt="Saravan VP"><div class="staff-info"><h3>SARAVAN VP</h3><p>Class 4</p><a href="tel:8431043609">☎ 8431043609</a></div></div>
 <div class="staff-card"><img src="rifaq-kaniyan.jpeg" alt="Rifaq Kaniyan"><div class="staff-info"><h3>RIFAQ KANIYAN</h3><p>Class 5</p><a href="tel:9207275335">☎ 9207275335</a></div></div>
 </div>
@@ -371,7 +393,8 @@ footer p,footer a{font-size:13px;color:#d0dfd8}
 <div class="staff-card"><img src="shahina.jpeg" alt="Shahina"><div class="staff-info"><h3>SHAHINA</h3><p>KG Teacher</p><a href="tel:7034882824">☎ 7034882824</a></div></div>
 <div class="staff-card"><img src="jimna.jpeg" alt="Jimna"><div class="staff-info"><h3>JIMNA</h3><p>KG Teacher</p><a href="tel:8304818441">☎ 8304818441</a></div></div>
 </div>
-</div></section>
+</div>
+</section>
 
 <!-- ADMISSION VIEW -->
 <section class="full-view" id="admissionView">
@@ -382,7 +405,8 @@ footer p,footer a{font-size:13px;color:#d0dfd8}
 <div class="shortcut"><div class="emoji">📝</div><h3>Admission Enquiry</h3><p>Contact the school to know about admission procedures and availability.</p><a class="btn green-btn" href="tel:9496420007">Call School</a></div>
 <div class="shortcut"><div class="emoji">📍</div><h3>Visit Our School</h3><p>Cheruparamba, Kerala – 670693.</p><a class="text-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Kolavalloor+West+LP+School+Cheruparamba+Kerala">Find Location →</a></div>
 <div class="shortcut"><div class="emoji">💬</div><h3>WhatsApp Enquiry</h3><p>Send a message to the school for further information.</p><a class="btn green-btn" target="_blank" rel="noopener" href="https://wa.me/919207275335">WhatsApp Us</a></div>
-</div></div></section>
+</div></div>
+</section>
 
 <!-- LEARNING VIEW -->
 <section class="full-view" id="learningView">
@@ -390,7 +414,8 @@ footer p,footer a{font-size:13px;color:#d0dfd8}
 <div class="view-content">
 <div class="activity-banner"><div class="eyebrow" style="color:#f2ce7d">KOLAVALLOOR WEST LP SCHOOL</div><h2 id="activityTitle">Learning Activity</h2><p id="activitySubtitle">Learn, practise and enjoy!</p></div>
 <div id="activityContent"></div>
-</div></section>
+</div>
+</section>
 
 <footer><div class="container">
 <div class="footer-grid">
@@ -402,41 +427,18 @@ footer p,footer a{font-size:13px;color:#d0dfd8}
 </div></footer>
 
 <script>
-/* LAUNCH AND CELEBRATION */
-function startCelebration(){
- const launch=document.getElementById("launchScreen");
- launch.classList.add("leaving");
- const celebration=document.getElementById("celebration");
- celebration.classList.add("show");
- createConfetti();
- setTimeout(()=>{launch.style.display="none";},1000);
-}
-function createConfetti(){
- const celebration=document.getElementById("celebration");
- for(let i=0;i<100;i++){
-  const piece=document.createElement("span");
-  piece.className="confetti";
-  piece.style.left=Math.random()*100+"%";
-  piece.style.animationDelay=Math.random()*2+"s";
-  piece.style.background=["#f5d58d","#ffffff","#65c9a2","#e77c65","#80b9e8"][Math.floor(Math.random()*5)];
-  piece.style.transform="rotate("+Math.random()*360+"deg)";
-  celebration.appendChild(piece);
- }
- for(let i=0;i<16;i++){
-  const spark=document.createElement("span");
-  spark.className="spark";
-  spark.style.left=Math.random()*100+"%";
-  spark.style.top=Math.random()*100+"%";
-  spark.style.animationDelay=Math.random()+"s";
-  celebration.appendChild(spark);
- }
-}
+/* LAUNCH SCREEN */
 function enterWebsite(){
- document.getElementById("celebration").classList.remove("show");
- document.body.classList.remove("locked");
+ const screen=document.getElementById("launchScreen");
+ screen.style.transition="opacity .8s ease";
+ screen.style.opacity="0";
+ setTimeout(()=>{
+  screen.classList.add("hidden");
+  document.body.classList.remove("locked");
+ },800);
 }
 
-/* NAVIGATION */
+/* MOBILE MENU */
 const menuToggle=document.getElementById("menuToggle");
 const navLinks=document.getElementById("navLinks");
 menuToggle.addEventListener("click",()=>{
@@ -459,6 +461,7 @@ const thought=thoughts[Math.floor(Date.now()/86400000)%thoughts.length];
 document.getElementById("dailyQuote").textContent=thought[0];
 document.getElementById("quoteAuthor").textContent="— "+thought[1];
 
+/* FULL-SCREEN VIEWS */
 function showView(id){
  hideViews();
  document.getElementById(id).classList.add("active");
@@ -466,7 +469,7 @@ function showView(id){
 }
 function hideViews(){
  document.querySelectorAll(".full-view").forEach(v=>v.classList.remove("active"));
- document.body.style.overflow="";
+ document.body.style.overflow=document.body.classList.contains("locked")?"hidden":"";
  selectedNumber=null;
  if("speechSynthesis" in window)window.speechSynthesis.cancel();
 }
@@ -476,6 +479,7 @@ function speakText(text){
  const msg=new SpeechSynthesisUtterance(text);
  msg.lang="en-IN";msg.rate=.8;speechSynthesis.speak(msg);
 }
+
 let currentClass=0,activityScore=0,selectedNumber=null;
 function openActivity(n){
  currentClass=n;showView("learningView");renderActivity(n);
@@ -492,7 +496,7 @@ function renderActivity(n){
  if(n===5)renderClass5(content);
 }
 
-/* CLASS 1 */
+/* CLASS 1 – PHONICS */
 const phonics=[
 ["A","അ","Apple","🍎"],["B","ബ്","Ball","⚽"],["C","ക്","Cat","🐱"],["D","ഡ്","Dog","🐶"],
 ["E","എ","Elephant","🐘"],["F","ഫ്","Fish","🐟"],["G","ഗ്","Goat","🐐"],["H","ഹ്","House","🏠"],
@@ -500,14 +504,19 @@ const phonics=[
 ["M","ം","Mango","🥭"],["N","ൻ","Nest","🪺"],["O","ഒ","Orange","🍊"],["P","പ്","Parrot","🦜"],
 ["Q","ക്വ്","Queen","👑"],["R","റ്","Rabbit","🐰"],["S","സ്","Sun","☀️"],["T","റ്റ്","Tiger","🐯"],
 ["U","അ","Umbrella","☂️"],["V","വ്","Van","🚐"],["W","വ്","Watch","⌚"],["X","ക്സ്","Xylophone","🎼"],
-["Y","യ്","Yak","🐂"],["Z","സ്","Zebra","🦓"]];
+["Y","യ്","Yak","🐂"],["Z","സ്","Zebra","🦓"]
+];
 let phonicsIndex=0;
 function renderClass1(c){
  phonicsIndex=0;
  c.innerHTML=`<div class="activity-panel"><h3>🔤 Choose a Letter</h3><p>Select a letter to hear its sound and learn a word.</p><div class="letter-grid" id="letterGrid"></div><div class="feedback" id="phonicsResult">Choose any letter from A to Z.</div><button class="action" onclick="speakSelected()">🔊 Hear Again</button></div>`;
  phonics.forEach((p,i)=>{
   const b=document.createElement("button");b.className="letter";b.textContent=p[0];
-  b.onclick=()=>{phonicsIndex=i;document.querySelectorAll(".letter").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");showPhonics(i);};
+  b.onclick=()=>{
+   phonicsIndex=i;
+   document.querySelectorAll(".letter").forEach(x=>x.classList.remove("selected"));
+   b.classList.add("selected");showPhonics(i);
+  };
   document.getElementById("letterGrid").appendChild(b);
  });
 }
@@ -518,7 +527,7 @@ function showPhonics(i){
 }
 function speakSelected(){speakText(phonics[phonicsIndex][0]+". "+phonics[phonicsIndex][2]);}
 
-/* CLASS 2 */
+/* CLASS 2 – READING */
 const reading=[
 {word:"SUN",emoji:"☀️",sentence:"The sun is hot.",question:"Which word names the picture?",options:["SUN","PEN","CUP"],answer:"SUN"},
 {word:"CAT",emoji:"🐱",sentence:"The cat is cute.",question:"Which animal is shown?",options:["DOG","CAT","COW"],answer:"CAT"},
@@ -535,17 +544,25 @@ function showReading(c){
 function checkReading(a){
  if(readAnswered)return;
  const q=reading[readIndex],f=document.getElementById("readFeedback");
- if(a.toLowerCase()===q.answer.toLowerCase()){f.textContent="🌟 Excellent! Correct answer.";readAnswered=true;}
- else f.textContent="Try again! Read the question carefully.";
+ if(a.toLowerCase()===q.answer.toLowerCase()){
+  f.textContent="🌟 Excellent! Correct answer.";readAnswered=true;
+ }else f.textContent="Try again! Read the question carefully.";
 }
 function nextReading(){
  if(!readAnswered){document.getElementById("readFeedback").textContent="Please answer correctly before continuing.";return;}
- if(readIndex<reading.length-1){readIndex++;showReading(document.getElementById("activityContent"));}
- else document.getElementById("activityContent").innerHTML=`<div class="activity-panel" style="text-align:center"><div style="font-size:60px">📚</div><h2>Reading Completed!</h2><p>Well done! You finished all reading cards.</p><button class="action" onclick="renderClass2(document.getElementById('activityContent'))">Practise Again ↻</button></div>`;
+ if(readIndex<reading.length-1){
+  readIndex++;showReading(document.getElementById("activityContent"));
+ }else{
+  document.getElementById("activityContent").innerHTML=`<div class="activity-panel" style="text-align:center"><div style="font-size:60px">📚</div><h2>Reading Completed!</h2><p>Well done! You finished all reading cards.</p><button class="action" onclick="renderClass2(document.getElementById('activityContent'))">Practise Again ↻</button></div>`;
+ }
 }
 
-/* CLASS 3 */
-const pairs=[{number:"12",name:"Twelve"},{number:"25",name:"Twenty-five"},{number:"40",name:"Forty"},{number:"63",name:"Sixty-three"},{number:"100",name:"One hundred"}];
+/* CLASS 3 – NUMBER MATCHING */
+const pairs=[
+{number:"12",name:"Twelve"},{number:"25",name:"Twenty-five"},
+{number:"40",name:"Forty"},{number:"63",name:"Sixty-three"},
+{number:"100",name:"One hundred"}
+];
 let matchItems=[];
 function renderClass3(c){
  activityScore=0;selectedNumber=null;
@@ -553,7 +570,11 @@ function renderClass3(c){
  matchItems=items;
  c.innerHTML=`<div class="activity-panel"><h3>🔢 Match the Number with its Name</h3><div class="score">Score: <span id="matchScore">0</span> / 5</div><p>Tap a number first, then its correct number name.</p><div class="game-grid" id="matchingGrid"></div><div class="feedback" id="matchFeedback">Let's start matching!</div><button class="action" onclick="renderClass3(document.getElementById('activityContent'))">↻ Restart Game</button></div>`;
  items.forEach(item=>{
-  const b=document.createElement("button");b.className="choice";b.textContent=item.value;b.dataset.type=item.type;b.dataset.pair=item.pair;b.onclick=()=>selectMatch(b);document.getElementById("matchingGrid").appendChild(b);
+  const b=document.createElement("button");
+  b.className="choice";b.textContent=item.value;
+  b.dataset.type=item.type;b.dataset.pair=item.pair;
+  b.onclick=()=>selectMatch(b);
+  document.getElementById("matchingGrid").appendChild(b);
  });
 }
 function selectMatch(b){
@@ -564,21 +585,32 @@ function selectMatch(b){
   selectedNumber=b;b.classList.add("selected");f.textContent="Now choose its number name.";return;
  }
  if(b===selectedNumber)return;
- if(b.dataset.type==="number"){selectedNumber.classList.remove("selected");selectedNumber=b;b.classList.add("selected");return;}
+ if(b.dataset.type==="number"){
+  selectedNumber.classList.remove("selected");selectedNumber=b;b.classList.add("selected");return;
+ }
  if(selectedNumber.dataset.pair===b.dataset.pair){
-  selectedNumber.classList.remove("selected");selectedNumber.classList.add("correct");b.classList.add("correct");
-  selectedNumber.disabled=true;b.disabled=true;activityScore++;
-  document.getElementById("matchScore").textContent=activityScore;selectedNumber=null;
+  selectedNumber.classList.remove("selected");selectedNumber.classList.add("correct");
+  b.classList.add("correct");selectedNumber.disabled=true;b.disabled=true;
+  activityScore++;document.getElementById("matchScore").textContent=activityScore;
+  selectedNumber=null;
   f.textContent=activityScore===5?"🏆 Fantastic! All five pairs matched!":"🎉 Correct match!";
- }else{selectedNumber.classList.remove("selected");selectedNumber=null;f.textContent="Not a match. Try another name.";}
+ }else{
+  selectedNumber.classList.remove("selected");selectedNumber=null;
+  f.textContent="Not a match. Try another name.";
+ }
 }
 
-/* CLASS 4 */
+/* CLASS 4 – MATHS AND SCIENCE */
 let numberDigits=[3,8,1,5];
 function renderClass4(c){
  numberDigits=[3,8,1,5];
  c.innerHTML=`<div class="activity-panel"><h3>🔢 Four-Digit Number Challenge</h3><p>Use the given digits to make the greatest or smallest possible four-digit number.</p><div class="digits" id="digitDisplay">3 · 8 · 1 · 5</div><p><strong>Enter your answer:</strong></p><input class="answer" type="number" id="numberAnswer" placeholder="Enter 4-digit number"><div><button class="action" onclick="checkNumber('greatest')">Check Greatest</button><button class="action light" onclick="checkNumber('smallest')">Check Smallest</button><button class="action light" onclick="newDigits()">New Digits ↻</button></div><div class="feedback" id="numberFeedback">Think carefully and enter your answer.</div></div>
- <div class="activity-panel"><h3>🪐 Explore the Solar System</h3><p>Meet the eight planets in our solar system.</p><div class="planet-grid"><div class="planet"><span>☿️</span>Mercury</div><div class="planet"><span>🟡</span>Venus</div><div class="planet"><span>🌍</span>Earth</div><div class="planet"><span>🔴</span>Mars</div><div class="planet"><span>🟠</span>Jupiter</div><div class="planet"><span>🪐</span>Saturn</div><div class="planet"><span>🔵</span>Uranus</div><div class="planet"><span>🌊</span>Neptune</div></div></div>`;
+ <div class="activity-panel"><h3>🪐 Explore the Solar System</h3><p>Meet the eight planets in our solar system.</p><div class="planet-grid">
+ <div class="planet"><span>☿️</span>Mercury</div><div class="planet"><span>🟡</span>Venus</div>
+ <div class="planet"><span>🌍</span>Earth</div><div class="planet"><span>🔴</span>Mars</div>
+ <div class="planet"><span>🟠</span>Jupiter</div><div class="planet"><span>🪐</span>Saturn</div>
+ <div class="planet"><span>🔵</span>Uranus</div><div class="planet"><span>🌊</span>Neptune</div>
+ </div></div>`;
 }
 function newDigits(){
  const pool=[1,2,3,4,5,6,7,8,9];numberDigits=[];
@@ -596,7 +628,7 @@ function checkNumber(kind){
  f.textContent=val===answer?"🎉 Excellent! Your answer is correct: "+answer:"Not quite. Try again and check the order of the digits.";
 }
 
-/* CLASS 5 */
+/* CLASS 5 – QUIZ */
 const quiz=[
 {q:"What is 125 + 275?",o:["300","400","500","350"],a:"400"},
 {q:"Which is the largest planet?",o:["Earth","Mars","Jupiter","Venus"],a:"Jupiter"},
@@ -611,22 +643,35 @@ let quizIndex=0,quizScore=0,quizLocked=false;
 function renderClass5(c){quizIndex=0;quizScore=0;quizLocked=false;showQuiz(c);}
 function showQuiz(c){
  if(quizIndex>=quiz.length){
-  c.innerHTML=`<div class="activity-panel" style="text-align:center"><div style="font-size:60px">🏆</div><h2>Quiz Completed!</h2><div class="digits">${quizScore} / ${quiz.length}</div><p>You have completed the Class 5 Quiz Challenge.</p><button class="action" onclick="renderClass5(document.getElementById('activityContent'))">Play Again ↻</button></div>`;return;
+  c.innerHTML=`<div class="activity-panel" style="text-align:center"><div style="font-size:60px">🏆</div><h2>Quiz Completed!</h2><div class="digits">${quizScore} / ${quiz.length}</div><p>You have completed the Class 5 Quiz Challenge.</p><button class="action" onclick="renderClass5(document.getElementById('activityContent'))">Play Again ↻</button></div>`;
+  return;
  }
  quizLocked=false;const q=quiz[quizIndex];
  c.innerHTML=`<div class="activity-panel"><div class="score">Question ${quizIndex+1} of ${quiz.length} | Score: ${quizScore}</div><h3 style="font-size:20px">${q.q}</h3><div class="game-grid">${q.o.map(x=>`<button class="choice" onclick="answerQuiz(this,'${x}')">${x}</button>`).join("")}</div><div class="feedback" id="quizFeedback">Choose the correct answer.</div><button class="action" id="quizNext" onclick="nextQuiz()" disabled>Next Question →</button></div>`;
 }
 function answerQuiz(button,answer){
- if(quizLocked)return;quizLocked=true;
+ if(quizLocked)return;
+ quizLocked=true;
  const correct=quiz[quizIndex].a;
- document.querySelectorAll("#activityContent .choice").forEach(b=>{b.disabled=true;if(b.textContent===correct)b.classList.add("correct");});
- if(answer===correct){quizScore++;document.getElementById("quizFeedback").textContent="🌟 Correct answer!";}
- else{button.classList.add("wrong");document.getElementById("quizFeedback").textContent="The correct answer is "+correct+".";}
+ document.querySelectorAll("#activityContent .choice").forEach(b=>{
+  b.disabled=true;if(b.textContent===correct)b.classList.add("correct");
+ });
+ if(answer===correct){
+  quizScore++;document.getElementById("quizFeedback").textContent="🌟 Correct answer!";
+ }else{
+  button.classList.add("wrong");
+  document.getElementById("quizFeedback").textContent="The correct answer is "+correct+".";
+ }
  document.getElementById("quizNext").disabled=false;
 }
-function nextQuiz(){if(!quizLocked)return;quizIndex++;showQuiz(document.getElementById("activityContent"));}
+function nextQuiz(){
+ if(!quizLocked)return;
+ quizIndex++;showQuiz(document.getElementById("activityContent"));
+}
 
-document.addEventListener("keydown",e=>{if(e.key==="Escape")hideViews();});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")hideViews();
+});
 </script>
 </body>
 </html>
