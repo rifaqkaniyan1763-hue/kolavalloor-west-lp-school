@@ -163,7 +163,28 @@ header{position:sticky;top:0;z-index:1000;background:white;box-shadow:0 3px 15px
 .planet{background:#edf4ef;border-radius:12px;padding:15px;text-align:center;color:var(--green);font-weight:800}
 .planet span{display:block;font-size:28px}
 .digits{font-size:30px;letter-spacing:8px;color:var(--green);background:#edf4ef;text-align:center;padding:18px;border-radius:13px;margin:15px 0;font-weight:900}
-.answer{width:100%;max-width:300p@media(max-width:1000px){
+.answer{width:100%;max-width:300px;padding:13px;border:2px solid #dce8df;border-radius:10px;font-size:20px;margin:10px 0}
+
+/* CLASS 1 NEXT ACTIVITY */
+.next-activity{background:linear-gradient(135deg,#fff7df,#edf5ef);border:2px dashed #d7a94b}
+.sentence-card{
+ background:white;border-radius:20px;padding:20px;text-align:center;
+ border:1px solid #e8eee9;box-shadow:0 5px 18px #00000008;
+ cursor:pointer;transition:.25s;
+}
+.sentence-card:active{transform:scale(.98)}
+.sentence-picture{font-size:76px;display:block;margin:12px auto;animation:pictureFloat 2.5s infinite ease-in-out}
+.sentence-text{font-size:clamp(22px,4vw,32px);font-weight:900;color:var(--green);margin:12px 0}
+.sentence-hint{font-size:13px;color:var(--muted)}
+@keyframes pictureFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+.sentence-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:15px}
+footer{background:#143e35;color:#d9e8e0;padding:42px 0 20px}
+.footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:25px}
+footer h3{color:white;margin-bottom:10px}
+footer p,footer a{font-size:13px;color:#d0dfd8}
+.footer-bottom{text-align:center;border-top:1px solid #ffffff25;margin-top:25px;padding-top:17px;font-size:12px}
+
+@media(max-width:1000px){
  .links{gap:8px}.links a{font-size:10px}
  .class-grid{grid-template-columns:repeat(3,1fr)}
 }
@@ -197,50 +218,24 @@ header{position:sticky;top:0;z-index:1000;background:white;box-shadow:0 3px 15px
  .staff-grid{grid-template-columns:1fr}
  .staff-card img{height:280px}
 }
-/* PICTURE DICTIONARY DESIGN */
-.dictionary-letters{
- display:flex;gap:7px;flex-wrap:wrap;margin:16px 0;
-}
-.dictionary-letter{
- width:38px;height:38px;border:0;border-radius:10px;
- background:#e8f2ec;color:#174f43;font-weight:900;
-}
-.dictionary-letter.active{background:#174f43;color:white}
-.dictionary-grid{
- display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
-}
-.dictionary-card{
- background:white;border:1px solid #e5ece7;border-radius:15px;
- padding:13px 8px;text-align:center;transition:.25s;
-}
-.dictionary-card:hover{transform:translateY(-5px);box-shadow:0 8px 20px #00000012}
-.dictionary-picture{
- display:block;font-size:38px;margin:8px auto;
- animation:pictureFloat 2.5s infinite ease-in-out;
-}
-.dictionary-word{font-weight:800;color:#174f43;margin:8px 0}
-.dictionary-card button{
- border:0;background:#e8f2ec;color:#174f43;
- padding:7px 12px;border-radius:20px;font-weight:800;font-size:12px;
-}
-.dictionary-status{
- background:#edf5ef;padding:13px;border-radius:12px;
- color:#174f43;font-weight:700;margin:12px 0;
-}
-.fireworks-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.firework-particle{
- position:absolute;font-size:24px;
- animation:fireworkBurst 1.3s ease-out forwards;
-}
-@keyframes fireworkBurst{
- 0%{opacity:0;transform:translate(0,0) scale(.3)}
- 20%{opacity:1}
- 100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.8)}
-}
-@media(max-width:600px){
- .dictionary-grid{grid-template-columns:repeat(2,1fr)}
- .dictionary-letter{width:34px;height:34px}
-}
+
+/* PICTURE DICTIONARY */
+.dictionary-panel{background:linear-gradient(135deg,#fff8e7,#eef7f0);border:2px solid #e5d6a8}
+.dictionary-letters{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:16px 0}
+.dictionary-letter{border:0;border-radius:10px;padding:10px 3px;background:#e6f0e8;color:#174f43;font-weight:900;font-size:17px}
+.dictionary-letter.active{background:#174f43;color:#fff;box-shadow:0 4px 12px #174f4350}
+.dictionary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.dictionary-card{border:1px solid #e5ebe6;background:#fff;border-radius:16px;padding:13px 7px;text-align:center;box-shadow:0 4px 12px #00000008;min-height:132px}
+.dictionary-picture{display:block;font-size:42px;line-height:1.35;margin:3px auto 7px}
+.dictionary-word{font-size:15px;font-weight:900;color:#174f43;overflow-wrap:anywhere}
+.dictionary-card button{margin-top:7px;border:0;border-radius:20px;background:#e8f2ec;color:#174f43;padding:6px 11px;font-size:12px;font-weight:800}
+.dictionary-status{background:#fff5d9;color:#624d1c;padding:13px;border-radius:12px;margin:12px 0;font-weight:700;text-align:center;min-height:48px}
+.fireworks-layer{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.firework-particle{position:absolute;font-size:clamp(18px,3vw,34px);animation:fireworkPop 1.25s ease-out forwards;filter:drop-shadow(0 0 8px #ffe28a)}
+@keyframes fireworkPop{0%{opacity:0;transform:translate(0,35px) scale(.2) rotate(0)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.5) rotate(160deg)}}
+#launchScreen.hide{animation:launchOut 1s ease forwards}
+@media(max-width:700px){.dictionary-grid{grid-template-columns:repeat(2,1fr)}.dictionary-letters{grid-template-columns:repeat(6,1fr)}}
+
 </style>
 </head>
 
@@ -260,9 +255,44 @@ header{position:sticky;top:0;z-index:1000;background:white;box-shadow:0 3px 15px
   <p>Rooted in Heritage, Shaping Tomorrow.</p>
   <div class="launch-year">1927 — 2027</div>
   <p>Celebrating 100 Years of Educational Excellence</p>
-  <button class="launch-btn" type="button" onclick="launchWebsite()">🚀 LAUNCH WEBSITE</button>
+  <button class="launch-btn" onclick="launchWebsite()">🚀 LAUNCH WEBSITE</button>
  </div>
 </div>
+
+<!-- Independent launch handler: works even if another page script has an error. -->
+<script>
+(function () {
+  window.launchWebsite = function () {
+    var screen = document.getElementById('launchScreen');
+    if (!screen || screen.dataset.launched === 'true') return;
+    screen.dataset.launched = 'true';
+    var button = screen.querySelector('.launch-btn');
+    if (button) button.disabled = true;
+    var layer = document.getElementById('fireworksLayer');
+    if (layer) {
+      var symbols = ['✨', '🎆', '🎇', '🌟', '💥', '⭐'];
+      for (var i = 0; i < 36; i++) {
+        var particle = document.createElement('span');
+        particle.className = 'firework-particle';
+        particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        particle.style.left = (5 + Math.random() * 90) + '%';
+        particle.style.top = (8 + Math.random() * 78) + '%';
+        particle.style.setProperty('--dx', (Math.random() * 180 - 90) + 'px');
+        particle.style.setProperty('--dy', (Math.random() * -180 - 30) + 'px');
+        particle.style.animationDelay = (Math.random() * .3) + 's';
+        layer.appendChild(particle);
+      }
+    }
+    screen.classList.add('hide');
+    screen.style.pointerEvents = 'none';
+    document.body.style.overflow = '';
+    window.setTimeout(function () {
+      screen.style.display = 'none';
+      if (layer) layer.innerHTML = '';
+    }, 1100);
+  };
+})();
+</script>
 
 <div class="topbar"><div class="container">
 <span>📍 Cheruparamba, Kerala | Panoor Sub District</span>
@@ -294,7 +324,6 @@ header{position:sticky;top:0;z-index:1000;background:white;box-shadow:0 3px 15px
 <div class="century">CELEBRATING A CENTURY OF LEARNING <span>1927 – 2027</span></div>
 
 <main id="home">
-
 <section class="hero">
 <div class="container hero-grid">
 <div>
@@ -310,27 +339,9 @@ header{position:sticky;top:0;z-index:1000;background:white;box-shadow:0 3px 15px
 <div class="photo-caption">Kolavalloor West LP School</div>
 </div>
 </div>
-</section>x;padding:13px;border:2px solid #dce8df;border-radius:10px;font-size:20px;margin:10px 0}
+</section>
 
-/* CLASS 1 NEXT ACTIVITY */
-.next-activity{background:linear-gradient(135deg,#fff7df,#edf5ef);border:2px dashed #d7a94b}
-.sentence-card{
- background:white;border-radius:20px;padding:20px;text-align:center;
- border:1px solid #e8eee9;box-shadow:0 5px 18px #00000008;
- cursor:pointer;transition:.25s;
-}
-.sentence-card:active{transform:scale(.98)}
-.sentence-picture{font-size:76px;display:block;margin:12px auto;animation:pictureFloat 2.5s infinite ease-in-out}
-.sentence-text{font-size:clamp(22px,4vw,32px);font-weight:900;color:var(--green);margin:12px 0}
-.sentence-hint{font-size:13px;color:var(--muted)}
-@keyframes pictureFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
-.sentence-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:15px}
-footer{background:#143e35;color:#d9e8e0;padding:42px 0 20px}
-.footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:25px}
-footer h3{color:white;margin-bottom:10px}
-footer p,footer a{font-size:13px;color:#d0dfd8}
-.footer-bottom{text-align:center;border-top:1px solid #ffffff25;margin-top:25px;padding-top:17px;font-size:12px}
- <div class="container facts"><div class="facts-grid">
+<div class="container facts"><div class="facts-grid">
 <div class="fact"><strong>1927</strong><span>Established</span></div>
 <div class="fact"><strong>100</strong><span>Years of Legacy</span></div>
 <div class="fact"><strong>1–5</strong><span>Primary Classes</span></div>
@@ -339,63 +350,37 @@ footer p,footer a{font-size:13px;color:#d0dfd8}
 
 <section class="section"><div class="container welcome-grid">
 <div class="welcome-card">
-<div style="font-size:32px">🌿</div>
-<div class="eyebrow">A warm welcome</div>
+<div style="font-size:32px">🌿</div><div class="eyebrow">A warm welcome</div>
 <h2>Welcome to Our School!</h2>
 <p>Every child is special. We create a caring and joyful learning environment where every child gets the opportunity to learn, participate and shine.</p>
 </div>
 <div class="thought-card">
 <div class="eyebrow" style="color:#f2ce7d">Thought for the Day</div>
 <h3 id="dailyQuote">Education is the key to unlocking the world.</h3>
-<p id="quoteAuthor">— Nelson Mandela</p>
-<small>✨ A new thought every day</small>
+<p id="quoteAuthor">— Nelson Mandela</p><small>✨ A new thought every day</small>
 </div>
 </div></section>
 
 <section class="section"><div class="container">
 <div class="heading"><div class="eyebrow">Explore our school</div><h2>Everything in One Place</h2></div>
 <div class="shortcut-grid">
-<div class="shortcut">
-<div class="emoji">📚</div><h3>Our Academics</h3>
-<p>Explore class-wise learning activities and interactive educational games.</p>
-<a class="text-link" href="#academics">Explore Classes →</a>
-</div>
-<div class="shortcut">
-<div class="emoji">👩‍🏫</div><h3>Our Staff</h3>
-<p>Meet the teachers and staff members who guide our children.</p>
-<a class="text-link" href="#" onclick="showView('staffView');return false">Meet Our Team →</a>
-</div>
-<div class="shortcut">
-<div class="emoji">🎒</div><h3>Admission</h3>
-<p>Find admission information and contact the school.</p>
-<a class="text-link" href="#" onclick="showView('admissionView');return false">Admission Details →</a>
-</div>
+<div class="shortcut"><div class="emoji">📚</div><h3>Our Academics</h3><p>Explore class-wise learning activities and interactive educational games.</p><a class="text-link" href="#academics">Explore Classes →</a></div>
+<div class="shortcut"><div class="emoji">👩‍🏫</div><h3>Our Staff</h3><p>Meet the teachers and staff members who guide our children.</p><a class="text-link" href="#" onclick="showView('staffView');return false">Meet Our Team →</a></div>
+<div class="shortcut"><div class="emoji">🎒</div><h3>Admission</h3><p>Find admission information and contact the school.</p><a class="text-link" href="#" onclick="showView('admissionView');return false">Admission Details →</a></div>
 </div></div></section>
 
 <section class="section" id="about"><div class="container about-grid">
-<div class="about-image">
-<img src="School%20building%20new.JPG" alt="Our School">
-</div>
+<div class="about-image"><img src="School%20building%20new.JPG" alt="Our School"></div>
 <div class="about-copy">
-<div class="eyebrow">About our institution</div>
-<h2>A Century of Learning and Memories</h2>
+<div class="eyebrow">About our institution</div><h2>A Century of Learning and Memories</h2>
 <p>Established in 1927, Kolavalloor West LP School has been part of the educational journey of generations. Our school continues to nurture young learners through care, creativity and meaningful learning.</p>
 <p>We believe education is not just about textbooks. It is about building confidence, values, curiosity and a love for learning.</p>
-<div class="points">
-<div class="point">✓ Child-centred Learning</div>
-<div class="point">✓ Caring Environment</div>
-<div class="point">✓ Creative Activities</div>
-<div class="point">✓ Community Partnership</div>
-</div>
+<div class="points"><div class="point">✓ Child-centred Learning</div><div class="point">✓ Caring Environment</div><div class="point">✓ Creative Activities</div><div class="point">✓ Community Partnership</div></div>
 </div>
 </div></section>
 
 <section class="section academics" id="academics"><div class="container">
-<div class="heading">
-<div class="eyebrow">Learn · Explore · Grow</div>
-<h2>Interactive Learning Zone</h2>
-<p>Choose your class and enjoy activities designed for young learners.</p>
-</div>
+<div class="heading"><div class="eyebrow">Learn · Explore · Grow</div><h2>Interactive Learning Zone</h2><p>Choose your class and enjoy activities designed for young learners.</p></div>
 <div class="class-grid">
 <div class="class-card"><div class="class-number">01</div><h3>Class 1</h3><p>Alphabet & Phonics</p><button class="btn green-btn" onclick="openActivity(1)">Start Learning</button></div>
 <div class="class-card"><div class="class-number">02</div><h3>Class 2</h3><p>Words & Sentences</p><button class="btn green-btn" onclick="openActivity(2)">Start Learning</button></div>
@@ -442,25 +427,13 @@ footer p,footer a{font-size:13px;color:#d0dfd8}
 
 <!-- STAFF VIEW -->
 <section class="full-view" id="staffView">
-<div class="view-header">
-<button class="back" onclick="hideViews()">← Back</button>
-<div class="view-title">Our Staff</div>
-</div>
+<div class="view-header"><button class="back" onclick="hideViews()">← Back</button><div class="view-title">Our Staff</div></div>
 <div class="view-content">
-<div class="heading">
-<div class="eyebrow">The people behind our school</div>
-<h2>Meet Our Teachers</h2>
-</div>
-
+<div class="heading"><div class="eyebrow">The people behind our school</div><h2>Meet Our Teachers</h2></div>
 <h3 style="color:#174f43;margin:20px 0">Headmaster</h3>
 <div class="staff-grid">
-<div class="staff-card">
-<img src="kp-rajesh.jpeg" alt="KP Rajesh">
-<div class="staff-info">
-<h3>KP RAJESH</h3><p>Headmaster</p>
-<a href="tel:9496420007">☎ 9496420007</a>
-</div></div></div>
-
+<div class="staff-card"><img src="kp-rajesh.jpeg" alt="KP Rajesh"><div class="staff-info"><h3>KP RAJESH</h3><p>Headmaster</p><a href="tel:9496420007">☎ 9496420007</a></div></div>
+</div>
 <h3 style="color:#174f43;margin:30px 0 15px">Class Teachers</h3>
 <div class="staff-grid">
 <div class="staff-card"><img src="soumya-balan.jpeg" alt="Soumya Balan"><div class="staff-info"><h3>SOUMYA BALAN</h3><p>Class 1</p><a href="tel:9495468066">☎ 9495468066</a></div></div>
@@ -470,126 +443,61 @@ footer p,footer a{font-size:13px;color:#d0dfd8}
 <div class="staff-card"><img src="sravan-vp.jpeg" alt="Saravan VP"><div class="staff-info"><h3>SARAVAN VP</h3><p>Class 4</p><a href="tel:8431043609">☎ 8431043609</a></div></div>
 <div class="staff-card"><img src="rifaq-kaniyan.jpeg" alt="Rifaq Kaniyan"><div class="staff-info"><h3>RIFAQ KANIYAN</h3><p>Class 5</p><a href="tel:9207275335">☎ 9207275335</a></div></div>
 </div>
-
 <h3 style="color:#174f43;margin:30px 0 15px">Arabic Teachers</h3>
-<div class="staff-grid"><!-- ADMISSION VIEW -->
+<div class="staff-grid">
+<div class="staff-card"><img src="muhammed-mk.jpeg" alt="Muhammed MK"><div class="staff-info"><h3>MUHAMMED MK</h3><p>Arabic Teacher</p><a href="tel:8075238623">☎ 8075238623</a></div></div>
+<div class="staff-card"><img src="shadiya.jpeg" alt="Shadiya"><div class="staff-info"><h3>SHADIYA</h3><p>Arabic Teacher</p><a href="tel:8304865838">☎ 8304865838</a></div></div>
+</div>
+<h3 style="color:#174f43;margin:30px 0 15px">Pre-Primary Teachers</h3>
+<div class="staff-grid">
+<div class="staff-card"><img src="shahina.jpeg" alt="Shahina"><div class="staff-info"><h3>SHAHINA</h3><p>KG Teacher</p><a href="tel:7034882824">☎ 7034882824</a></div></div>
+<div class="staff-card"><img src="jimna.jpeg" alt="Jimna"><div class="staff-info"><h3>JIMNA</h3><p>KG Teacher</p><a href="tel:8304818441">☎ 8304818441</a></div></div>
+</div>
+</div></section>
+
+<!-- ADMISSION VIEW -->
 <section class="full-view" id="admissionView">
-<div class="view-header">
-<button class="back" onclick="hideViews()">← Back</button>
-<div class="view-title">Admission</div>
-</div>
+<div class="view-header"><button class="back" onclick="hideViews()">← Back</button><div class="view-title">Admission</div></div>
 <div class="view-content">
-<div class="welcome-card">
-<div class="eyebrow">Admissions</div>
-<h2>Give Your Child a Happy Start!</h2>
-<p>Join Kolavalloor West LP School, where children learn through curiosity, creativity, friendship and meaningful experiences.</p>
-</div>
+<div class="welcome-card"><div class="eyebrow">Admissions</div><h2>Give Your Child a Happy Start!</h2><p>Join Kolavalloor West LP School, where children learn through curiosity, creativity, friendship and meaningful experiences.</p></div>
 <div class="shortcut-grid" style="margin-top:20px">
-<div class="shortcut">
-<div class="emoji">📝</div><h3>Admission Enquiry</h3>
-<p>Contact the school to know about admission procedures and availability.</p>
-<a class="btn green-btn" href="tel:9496420007">Call School</a>
-</div>
-<div class="shortcut">
-<div class="emoji">📍</div><h3>Visit Our School</h3>
-<p>Cheruparamba, Kerala – 670693.</p>
-<a class="text-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Kolavalloor+West+LP+School+Cheruparamba+Kerala">Find Location →</a>
-</div>
-<div class="shortcut">
-<div class="emoji">💬</div><h3>WhatsApp Enquiry</h3>
-<p>Send a message to the school for further information.</p>
-<a class="btn green-btn" target="_blank" rel="noopener" href="https://wa.me/919207275335">WhatsApp Us</a>
-</div>
-</div>
-</div>
-</section>
+<div class="shortcut"><div class="emoji">📝</div><h3>Admission Enquiry</h3><p>Contact the school to know about admission procedures and availability.</p><a class="btn green-btn" href="tel:9496420007">Call School</a></div>
+<div class="shortcut"><div class="emoji">📍</div><h3>Visit Our School</h3><p>Cheruparamba, Kerala – 670693.</p><a class="text-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Kolavalloor+West+LP+School+Cheruparamba+Kerala">Find Location →</a></div>
+<div class="shortcut"><div class="emoji">💬</div><h3>WhatsApp Enquiry</h3><p>Send a message to the school for further information.</p><a class="btn green-btn" target="_blank" rel="noopener" href="https://wa.me/919207275335">WhatsApp Us</a></div>
+</div></div></section>
 
 <!-- LEARNING VIEW -->
 <section class="full-view" id="learningView">
-<div class="view-header">
-<button class="back" onclick="hideViews()">← Back to Website</button>
-<div class="view-title">Learning Zone</div>
-</div>
+<div class="view-header"><button class="back" onclick="hideViews()">← Back to Website</button><div class="view-title">Learning Zone</div></div>
 <div class="view-content">
-<div class="activity-banner">
-<div class="eyebrow" style="color:#f2ce7d">KOLAVALLOOR WEST LP SCHOOL</div>
-<h2 id="activityTitle">Learning Activity</h2>
-<p id="activitySubtitle">Learn, practise and enjoy!</p>
-</div>
+<div class="activity-banner"><div class="eyebrow" style="color:#f2ce7d">KOLAVALLOOR WEST LP SCHOOL</div><h2 id="activityTitle">Learning Activity</h2><p id="activitySubtitle">Learn, practise and enjoy!</p></div>
 <div id="activityContent"></div>
-</div>
-</section>
+</div></section>
 
-<footer>
-<div class="container">
+<footer><div class="container">
 <div class="footer-grid">
-<div>
-<h3>Kolavalloor West LP School</h3>
-<p>Rooted in Heritage, Shaping Tomorrow.</p>
-<p>Celebrating 100 years of learning — 1927–2027.</p>
+<div><h3>Kolavalloor West LP School</h3><p>Rooted in Heritage, Shaping Tomorrow.</p><p>Celebrating 100 years of learning — 1927–2027.</p></div>
+<div><h3>Quick Links</h3><p><a href="#about">About Us</a></p><p><a href="#academics">Academics</a></p><p><a href="#activities">Activities</a></p><p><a href="#" onclick="showView('staffView');return false">Our Staff</a></p></div>
+<div><h3>Contact</h3><p>Cheruparamba, Kerala – 670693</p><p>Phone: 9496420007</p><p>Email: kolavalloorwestlpschool@gmail.com</p><p>WhatsApp: 9207275335</p></div>
 </div>
-<div>
-<h3>Quick Links</h3>
-<p><a href="#about">About Us</a></p>
-<p><a href="#academics">Academics</a></p>
-<p><a href="#activities">Activities</a></p>
-<p><a href="#" onclick="showView('staffView');return false">Our Staff</a></p>
-</div>
-<div>
-<h3>Contact</h3>
-<p>Cheruparamba, Kerala – 670693</p>
-<p>Phone: 9496420007</p>
-<p>Email: kolavalloorwestlpschool@gmail.com</p>
-<p>WhatsApp: 9207275335</p>
-</div>
-</div>
-<div class="footer-bottom">
-© 2027 Kolavalloor West LP School. All Rights Reserved.
-</div>
-</div>
-</footer>
+<div class="footer-bottom">© 2027 Kolavalloor West LP School. All Rights Reserved.</div>
+</div></footer>
 
 <script>
-/* LAUNCH SCREEN */
-function launchWebsite(){
- const screen=document.getElementById("launchScreen");
- const layer=document.getElementById("fireworksLayer");
- if(!screen || screen.dataset.launched==="true") return;
- screen.dataset.launched="true";
- const button=screen.querySelector(".launch-btn");
- if(button) button.disabled=true;
- const symbols=["✨","🎆","🎇","🌟","💥","⭐"];
- if(layer){
-  for(let i=0;i<42;i++){
-   const p=document.createElement("span");
-   p.className="firework-particle";
-   p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
-   p.style.left=(5+Math.random()*90)+"%";
-   p.style.top=(8+Math.random()*78)+"%";
-   p.style.setProperty("--dx",(Math.random()*180-90)+"px");
-   p.style.setProperty("--dy",(Math.random()*-180-30)+"px");
-   p.style.animationDelay=(Math.random()*.35)+"s";
-   layer.appendChild(p);
-  }
- }
- screen.classList.add("hide");
- document.body.style.overflow="";
- window.setTimeout(()=>{
-  screen.style.display="none";
-  if(layer) layer.innerHTML="";
- },900);
-}
+/* Launch screen handler is defined in the independent script above. */
 
 /* MOBILE MENU */
 const menuToggle=document.getElementById("menuToggle");
 const navLinks=document.getElementById("navLinks");
-menuToggle.addEventListener("click",()=>{
- navLinks.classList.toggle("open");
- menuToggle.textContent=navLinks.classList.contains("open")?"✕":"☰";
-});
-navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
- navLinks.classList.remove("open");menuToggle.textContent="☰";
-}));
+if(menuToggle && navLinks){
+ menuToggle.addEventListener("click",()=>{
+  navLinks.classList.toggle("open");
+  menuToggle.textContent=navLinks.classList.contains("open")?"✕":"☰";
+ });
+ navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
+  navLinks.classList.remove("open");menuToggle.textContent="☰";
+ }));
+}
 
 /* DAILY THOUGHT */
 const thoughts=[
@@ -755,329 +663,7 @@ function showSentence(i){
 }
 function nextSentence(){
  if(sentenceIndex<25)showSentence(sentenceIndex+1);
- else{const pictureDictionary = {
-A:["Apple","Ant","Axe","Aeroplane","Alligator","Animal","Ambulance","Astronaut","Apron","Arm","Arrow","Acorn","Anchor","Angel","Aquarium","Artist","Ankle","Almond","Avocado","Apricot"],
-B:["Ball","Bat","Bear","Bee","Bird","Banana","Boat","Book","Bus","Butterfly","Bicycle","Bread","Balloon","Bell","Bottle","Brush","Bucket","Button","Branch","Brick"],
-C:["Cat","Car","Cake","Cow","Cup","Camel","Camera","Candle","Cap","Carrot","Castle","Chair","Clock","Cloud","Clown","Crab","Crown","Crayon","Corn","Chick"],
-D:["Dog","Duck","Drum","Doll","Door","Desk","Dolphin","Donkey","Dinosaur","Daisy","Diamond","Doctor","Dragon","Dress","Donut","Deer","Date","Dove","Drawer","Drill"],
-E:["Elephant","Egg","Eagle","Ear","Earth","Engine","Envelope","Eraser","Elk","Eight","Elbow","Eye","Eel","Emerald","Evening","Exercise","Earring","Exit","Ewe","Eskimo"],
-F:["Fish","Fan","Frog","Flower","Flag","Fox","Farm","Feather","Finger","Fire","Firefighter","Flute","Fork","Forest","Football","Fountain","Family","Flamingo","Fridge","Firefly"],
-G:["Goat","Girl","Grapes","Guitar","Garden","Giraffe","Gift","Glass","Globe","Gloves","Gold","Goose","Grass","Green","Gate","Garlic","Guava","Gum","Glider","Gown"],
-H:["Hat","Hen","Horse","House","Hand","Heart","Helicopter","Honey","Hammer","Hippo","Hill","Honeybee","Hospital","Hotel","Hotdog","Hanger","Harp","Hedgehog","Hammock","Hamster"],
-I:["Ice","Igloo","Insect","Ink","Iron","Island","Iceberg","Ivy","Icicle","Idea","Invitation","Inside","Internet","Instrument","Inch","India","Infant","Iris","Inkpot","Inchworm"],
-J:["Jug","Jam","Jeep","Jellyfish","Jacket","Jaguar","Jar","Juice","Jet","Jigsaw","Jockey","Jewel","Joiner","Juggler","Jungle","July","Jumping","Jelly","Jumper","Jasmine"],
-K:["Kite","King","Key","Kangaroo","Kettle","Kitten","Koala","Kiwi","Keyboard","Kitchen","Knee","Knife","Knob","Knot","Karate","Kayak","Kernel","Ketchup","Kiosk","Kale"],
-L:["Lion","Leaf","Lamp","Lemon","Ladder","Ladybug","Lizard","Lock","Lemonade","Library","Lorry","Lunch","Light","Lighthouse","Lotus","Lamb","Lollipop","Lid","Locket","Leaflet"],
-M:["Mango","Monkey","Moon","Mouse","Milk","Mountain","Motorbike","Map","Mirror","Mitten","Mug","Mushroom","Music","Magnet","Mermaid","Mittens","Mop","Motor","Melon","Marble"],
-N:["Nest","Nose","Net","Nurse","Nail","Necklace","Notebook","Newspaper","Night","Nightingale","Nut","Noodles","Number","Needle","Newt","Nectar","Nectarine","Ninja","Nutmeg","Noodle"],
-O:["Orange","Owl","Ox","Octopus","Oven","Onion","Ocean","Olive","Ostrich","Orchid","Orbit","Oil","Oar","Opera","Organ","Oat","Oyster","Oxygen","Ornament","Octagon"],
-P:["Parrot","Pen","Pencil","Panda","Peacock","Pizza","Potato","Pumpkin","Plate","Plane","Pig","Penguin","Pineapple","Pan","Plant","Pocket","Puppy","Pillow","Pear","Peanut"],
-Q:["Queen","Quilt","Quail","Quarter","Question","Queue","Quokka","Quartz","Quill","Quiet","Quiver","Quiz","Quince","Quick","Quickstep","Quality","Quantity","Quarry","Quahog","Quailfish"],
-R:["Rabbit","Rose","Ring","Robot","Rainbow","Rocket","Ruler","River","Road","Rooster","Radio","Rain","Raincoat","Ribbon","Rock","Rocketship","Raccoon","Rope","Raisin","Racket"],
-S:["Sun","Star","Snake","Ship","Shoe","Sheep","Spoon","School","Spider","Strawberry","Scissors","Soap","Socks","Sandwich","Snowman","Squirrel","Seal","Starfish","Swing","Skirt"],
-T:["Tiger","Table","Train","Tree","Tomato","Turtle","Telephone","Toothbrush","Track","Tractor","Truck","Tent","Teddy","Toad","Trophy","Towel","Tulip","Tap","Teapot","Telescope"],
-U:["Umbrella","Unicorn","Uniform","Urn","Umpire","Uncle","Underwear","Utensil","Ukulele","Universe","University","Up","Upstairs","Urchin","Uniformity","U-turn","Unicycle","Udon","Uvula","Utah"],
-V:["Van","Violin","Vase","Vegetables","Volcano","Village","Violinist","Vest","Velvet","Vulture","Vehicle","Vegetation","Vegetable","Vet","Vine","Violet","Viola","Vanilla","Vacuum","Vending"],
-W:["Watch","Watermelon","Whale","Window","Wagon","Wolf","Water","Wheel","Wheelbarrow","Windmill","Wings","Worm","Walnut","Well","Whistle","Waffle","Witch","Wig","Wreath","Wood"],
-X:["Xylophone","X-ray","Xylem","Xenops","Xerus","Xenia","Xebec","Xenon","Xerophyte","Xanthic","Xanthin","Xanthate","Xylograph","Xylography","Xyloid","Xylitol","Xylose","Xyst","Xyster","Xiphoid"],
-Y:["Yak","Yo-yo","Yacht","Yellow","Yarn","Yam","Yawn","Year","Yolk","Yogurt","Yoga","Yard","Young","Yummy","Yeti","Yucca","Yew","Yodel","Yolk-sac","Yelper"],
-Z:["Zebra","Zoo","Zip","Zipper","Zero","Zigzag","Zucchini","Zombie","Zone","Zoom","Zeal","Zebu","Zinnia","Zinc","Zeppelin","Zest","Zither","Zookeeper","Zebra-finch","Zodiac"]
-};
-
-let dictionaryLetter="A",dictionaryLastWord="";
-
-const wordPictures={
-apple:"🍎",ant:"🐜",axe:"🪓",aeroplane:"✈️",alligator:"🐊",animal:"🐾",ambulance:"🚑",astronaut:"🧑‍🚀",apron:"🧑‍🍳",arm:"💪",arrow:"🏹",acorn:"🌰",anchor:"⚓",angel:"👼",aquarium:"🐠",artist:"🎨",ankle:"🦶",almond:"🥜",avocado:"🥑",apricot:"🍑",
-ball:"⚽",bat:"🏏",bear:"🐻",bee:"🐝",bird:"🐦",banana:"🍌",boat:"⛵",book:"📘",bus:"🚌",butterfly:"🦋",bicycle:"🚲",bread:"🍞",balloon:"🎈",bell:"🔔",bottle:"🍼",brush:"🖌️",bucket:"🪣",button:"🔘",branch:"🌿",brick:"🧱",
-cat:"🐈",car:"🚗",cake:"🎂",cow:"🐄",cup:"☕",camel:"🐪",camera:"📷",candle:"🕯️",cap:"🧢",carrot:"🥕",castle:"🏰",chair:"🪑",clock:"🕒",cloud:"☁️",clown:"🤡",crab:"🦀",crown:"👑",crayon:"🖍️",corn:"🌽",chick:"🐤",
-dog:"🐕",duck:"🦆",drum:"🥁",doll:"🪆",door:"🚪",desk:"🪑",dolphin:"🐬",donkey:"🫏",dinosaur:"🦖",daisy:"🌼",diamond:"💎",doctor:"🧑‍⚕️",dragon:"🐉",dress:"👗",donut:"🍩",deer:"🦌",date:"🌴",dove:"🕊️",drawer:"🗄️",drill:"🛠️",
-elephant:"🐘",egg:"🥚",eagle:"🦅",ear:"👂",earth:"🌍",engine:"🚂",envelope:"✉️",eraser:"🧽",elk:"🦌",eight:"8️⃣",elbow:"💪",eye:"👁️",eel:"🐍",emerald:"💚",evening:"🌆",exercise:"🤸",earring:"💎",exit:"🚪",ewe:"🐑",eskimo:"🧥",
-fish:"🐟",fan:"🪭",frog:"🐸",flower:"🌸",flag:"🚩",fox:"🦊",farm:"🚜",feather:"🪶",finger:"☝️",fire:"🔥",firefighter:"🧑‍🚒",flute:"🪈",fork:"🍴",forest:"🌲",football:"🏈",fountain:"⛲",family:"👨‍👩‍👧",flamingo:"🦩",fridge:"🧊",firefly:"✨",
-goat:"🐐",girl:"👧",grapes:"🍇",guitar:"🎸",garden:"🪴",giraffe:"🦒",gift:"🎁",glass:"🥛",globe:"🌐",gloves:"🧤",gold:"🥇",goose:"🪿",grass:"🌱",green:"🟢",gate:"🚧",garlic:"🧄",guava:"🍈",gum:"🍬",glider:"🪂",gown:"👗",
-hat:"🎩",hen:"🐔",horse:"🐎",house:"🏠",hand:"✋",heart:"❤️",helicopter:"🚁",honey:"🍯",hammer:"🔨",hippo:"🦛",hill:"⛰️",honeybee:"🐝",hospital:"🏥",hotel:"🏨",hotdog:"🌭",hanger:"🧥",harp:"🎼",hedgehog:"🦔",hammock:"🛏️",hamster:"🐹",
-ice:"🧊",igloo:"🛖",insect:"🐞",ink:"🖋️",iron:"🧺",island:"🏝️",iceberg:"🧊",ivy:"🌿",icicle:"🧊",idea:"💡",invitation:"💌",inside:"🚪",internet:"🌐",instrument:"🎵",inch:"📏",india:"🇮🇳",infant:"👶",iris:"🌸",inkpot:"🖋️",inchworm:"🐛",
-jug:"🏺",jam:"🍓",jeep:"🚙",jellyfish:"🪼",jacket:"🧥",jaguar:"🐆",jar:"🫙",juice:"🧃",jet:"🛩️",jigsaw:"🧩",jockey:"🏇",jewel:"💎",joiner:"🪚",juggler:"🤹",jungle:"🌴",july:"📅",jumping:"🤸",jelly:"🍮",jumper:"🧥",jasmine:"🌼",
-kite:"🪁",king:"🤴",key:"🔑",kangaroo:"🦘",kettle:"🫖",kitten:"🐱",koala:"🐨",kiwi:"🥝",keyboard:"⌨️",kitchen:"🍳",knee:"🦵",knife:"🔪",knob:"⚪",knot:"🪢",karate:"🥋",kayak:"🛶",kernel:"🌽",ketchup:"🍅",kiosk:"🏪",kale:"🥬",
-lion:"🦁",leaf:"🍃",lamp:"💡",lemon:"🍋",ladder:"🪜",ladybug:"🐞",lizard:"🦎",lock:"🔒",lemonade:"🍋",library:"📚",lorry:"🚚",lunch:"🍱",light:"💡",lighthouse:"🗼",lotus:"🪷",lamb:"🐑",lollipop:"🍭",lid:"🫙",locket:"📿",leaflet:"📄",
-mango:"🥭",monkey:"🐒",moon:"🌙",mouse:"🐭",milk:"🥛",mountain:"🏔️",motorbike:"🏍️",map:"🗺️",mirror:"🪞",mitten:"🧤",mug:"☕",mushroom:"🍄",music:"🎵",magnet:"🧲",mermaid:"🧜‍♀️",mittens:"🧤",mop:"🧹",motor:"⚙️",melon:"🍈",marble:"🔮",
-nest:"🪺",nose:"👃",net:"🥅",nurse:"👩‍⚕️",nail:"🔩",necklace:"📿",notebook:"📓",newspaper:"📰",night:"🌃",nightingale:"🐦",nut:"🥜",noodles:"🍜",number:"🔢",needle:"🪡",newt:"🦎",nectar:"🌼",nectarine:"🍑",ninja:"🥷",nutmeg:"🌰",noodle:"🍜",
-orange:"🍊",owl:"🦉",ox:"🐂",octopus:"🐙",oven:"♨️",onion:"🧅",ocean:"🌊",olive:"🫒",ostrich:"🦤",orchid:"🌺",orbit:"🪐",oil:"🛢️",oar:"🚣",opera:"🎭",organ:"🎹",oat:"🌾",oyster:"🦪",oxygen:"🫧",ornament:"🎄",octagon:"🛑",
-parrot:"🦜",pen:"🖊️",pencil:"✏️",panda:"🐼",peacock:"🦚",pizza:"🍕",potato:"🥔",pumpkin:"🎃",plate:"🍽️",plane:"✈️",pig:"🐖",penguin:"🐧",pineapple:"🍍",pan:"🍳",plant:"🪴",pocket:"👖",puppy:"🐶",pillow:"🛏️",pear:"🍐",peanut:"🥜",
-queen:"👸",quilt:"🛏️",quail:"🐦",quarter:"🪙",question:"❓",queue:"🚶",quokka:"🦘",quartz:"💎",quill:"🪶",quiet:"🤫",quiver:"🏹",quiz:"❓",quince:"🍐",quick:"⚡",quickstep:"💃",quality:"🏅",quantity:"🔢",quarry:"⛏️",quahog:"🐚",quailfish:"🐟",
-rabbit:"🐇",rose:"🌹",ring:"💍",robot:"🤖",rainbow:"🌈",rocket:"🚀",ruler:"📏",river:"🏞️",road:"🛣️",rooster:"🐓",radio:"📻",rain:"🌧️",raincoat:"🧥",ribbon:"🎀",rock:"🪨",rocketship:"🚀",raccoon:"🦝",rope:"🪢",raisin:"🍇",racket:"🏸",
-sun:"☀️",star:"⭐",snake:"🐍",ship:"🚢",shoe:"👟",sheep:"🐑",spoon:"🥄",school:"🏫",spider:"🕷️",strawberry:"🍓",scissors:"✂️",soap:"🧼",socks:"🧦",sandwich:"🥪",snowman:"☃️",squirrel:"🐿️",seal:"🦭",starfish:"⭐",swing:"🛝",skirt:"👗",
-tiger:"🐅",table:"🪑",train:"🚆",tree:"🌳",tomato:"🍅",turtle:"🐢",telephone:"☎️",toothbrush:"🪥",track:"🏃",tractor:"🚜",truck:"🚚",tent:"⛺",teddy:"🧸",toad:"🐸",trophy:"🏆",towel:"🧻",tulip:"🌷",tap:"🚰",teapot:"🫖",telescope:"🔭",
-umbrella:"☂️",unicorn:"🦄",uniform:"🎽",urn:"🏺",umpire:"⚾",uncle:"👨",underwear:"🩲",utensil:"🍴",ukulele:"🎸",universe:"🌌",university:"🏛️",up:"⬆️",upstairs:"🪜",urchin:"🦔",uniformity:"🎽","u-turn":"↩️",unicycle:"🚲",udon:"🍜",uvula:"👄",utah:"🏜️",
-van:"🚐",violin:"🎻",vase:"🏺",vegetables:"🥕",volcano:"🌋",village:"🏘️",violinist:"🎻",vest:"🦺",velvet:"🧵",vulture:"🦅",vehicle:"🚙",vegetation:"🌿",vegetable:"🥦",vet:"🩺",vine:"🌿",violet:"🪻",viola:"🎻",vanilla:"🍦",vacuum:"🧹",vending:"🥤",
-watch:"⌚",watermelon:"🍉",whale:"🐳",window:"🪟",wagon:"🛒",wolf:"🐺",water:"💧",wheel:"🛞",wheelbarrow:"🛒",windmill:"🌬️",wings:"🪽",worm:"🪱",walnut:"🌰",well:"🪣",whistle:"📣",waffle:"🧇",witch:"🧙‍♀️",wig:"💇",wreath:"🌿",wood:"🪵",
-xylophone:"🎼","x-ray":"🩻",xylem:"🌿",xenops:"🐦",xerus:"🐿️",xenia:"🌸",xebec:"⛵",xenon:"💡",xerophyte:"🌵",xanthic:"🟡",xanthin:"🟡",xanthate:"🧪",xylograph:"🪵",xylography:"🪵",xyloid:"🪵",xylitol:"🍬",xylose:"🧪",xyst:"🏛️",xyster:"🩺",xiphoid:"🦴",
-yak:"🐂","yo-yo":"🪀",yacht:"🛥️",yellow:"🟡",yarn:"🧶",yam:"🍠",yawn:"🥱",year:"📅",yolk:"🥚",yogurt:"🥣",yoga:"🧘",yard:"🏡",young:"🧒",yummy:"😋",yeti:"👣",yucca:"🌵",yew:"🌲",yodel:"🎤","yolk-sac":"🥚",yelper:"📣",
-zebra:"🦓",zoo:"🦒",zip:"🤐",zipper:"🤐",zero:"0️⃣",zigzag:"〰️",zucchini:"🥒",zombie:"🧟",zone:"⭕",zoom:"🔍",zeal:"🔥",zebu:"🐂",zinnia:"🌼",zinc:"⚙️",zeppelin:"🛩️",zest:"🍋",zither:"🎵",zookeeper:"🧑‍🌾","zebra-finch":"🐦",zodiac:"♈"
-};
-
-function pictureForWord(word){
- return wordPictures[word.toLowerCase()] || "🔤";
-}
-
-function renderDictionary(){
- const letters=document.getElementById("dictionaryLetters");
- letters.innerHTML="";
- Object.keys(pictureDictionary).forEach(letter=>{
-  const b=document.createElement("button");
-  b.className="dictionary-letter"+(letter===dictionaryLetter?" active":"");
-  b.textContent=letter;
-  b.onclick=()=>{dictionaryLetter=letter;renderDictionary();};
-  letters.appendChild(b);
- });
-
- const words=pictureDictionary[dictionaryLetter];
- document.getElementById("dictionaryHeading").textContent=`Letter ${dictionaryLetter} · ${words.length} words`;
-
- const grid=document.getElementById("dictionaryGrid");
- grid.innerHTML="";
- words.forEach(word=>{
-  const card=document.createElement("div");
-  card.className="dictionary-card";
-  const pic=document.createElement("span");
-  pic.className="dictionary-picture";
-  pic.textContent=pictureForWord(word);
-  const label=document.createElement("div");
-  label.className="dictionary-word";
-  label.textContent=word;
-  const btn=document.createElement("button");
-  btn.textContent="🔊 Listen";
-  btn.onclick=()=>playDictionaryWord(word);
-  card.append(pic,label,btn);
-  grid.appendChild(card);
- });
- document.getElementById("dictionaryStatus").textContent=
- `Explore the words that begin with ${dictionaryLetter}. Tap any word to hear it!`;
-}
-
-function playDictionaryWord(word){
- dictionaryLastWord=word;
- if(!("speechSynthesis" in window)){
-  document.getElementById("dictionaryStatus").textContent="Speech is not supported in this browser.";
-  return;
- }
- speechSynthesis.cancel();
- const status=document.getElementById("dictionaryStatus");
- status.textContent=`Spelling: ${word.toUpperCase().split("").join(" · ")}`;
- const letters=word.replace(/[^a-z]/gi,"").toUpperCase().split("");
- let delay=0;
- letters.forEach(letter=>{
-  const utter=new SpeechSynthesisUtterance(letter);
-  utter.lang="en-IN";utter.rate=.68;
-  setTimeout(()=>speechSynthesis.speak(utter),delay);
-  delay+=520;
- });
- setTimeout(()=>{
-  const whole=new SpeechSynthesisUtterance(word+"!");
-  whole.lang="en-IN";whole.rate=.78;
-  whole.onstart=()=>{status.textContent=`Now listen: ${word}!`;};
-  whole.onend=()=>{status.textContent=`Great job! You learned: ${word}`;};
-  speechSynthesis.speak(whole);
- },delay+150);
-}
-
-function replayDictionary(){
- playDictionaryWord(dict</script>
-
-<script>
-/* CLASS 2 – WORD READING */
-function renderClass2(c){
- c.innerHTML=`
- <div class="activity-panel">
- <h3>📖 Activity 1 – Read the Word</h3>
- <p>Listen to the word and read it aloud.</p>
- <div class="digits" id="wordDisplay">APPLE</div>
- <button class="action" onclick="speakText(document.getElementById('wordDisplay').textContent)">🔊 Listen</button>
- <button class="action light" onclick="nextWord()">Next Word →</button>
- <div class="feedback" id="wordFeedback">Practise reading!</div>
- </div>
- <div class="activity-panel">
- <h3>🧩 Activity 2 – Complete the Word</h3>
- <p>Choose the missing letter.</p>
- <h2 style="text-align:center;color:#174f43" id="missingWord">C _ T</h2>
- <div class="game-grid" id="wordChoices"></div>
- <div class="feedback" id="wordResult">Choose the correct letter.</div>
- </div>`;
- const words=["APPLE","BALL","FISH","TREE","BOOK","MANGO","LION","SCHOOL"];
- let wi=0;
- window.nextWord=function(){
-  wi=(wi+1)%words.length;
-  document.getElementById("wordDisplay").textContent=words[wi];
-  document.getElementById("wordFeedback").textContent="Read the word aloud!";
- };
- const questions=[
-  {q:"C _ T",a:"A",o:["A","E","O","U"]},
-  {q:"D _ G",a:"O",o:["A","I","O","E"]},
-  {q:"S _ N",a:"U",o:["A","U","E","I"]},
-  {q:"F _ SH",a:"I",o:["A","O","I","U"]},
-  {q:"B _ LL",a:"A",o:["E","A","O","I"]}
- ];
- let qi=0;
- function showQuestion(){
-  const q=questions[qi];
-  document.getElementById("missingWord").textContent=q.q;
-  const box=document.getElementById("wordChoices");box.innerHTML="";
-  q.o.forEach(x=>{
-   const b=document.createElement("button");b.className="choice";b.textContent=x;
-   b.onclick=()=>{
-    if(x===q.a){
-     document.getElementById("wordResult").textContent="Excellent! Correct answer. 🌟";
-     b.classList.add("correct");
-    }else{
-     document.getElementById("wordResult").textContent="Try again!";
-     b.classList.add("wrong");
-    }
-   };box.appendChild(b);
-  });
- }
- showQuestion();
-}
-
-/* CLASS 3 – NUMBER MATCHING */
-function renderClass3(c){
- c.innerHTML=`
- <div class="activity-panel">
- <h3>🔢 Activity 1 – Number Matching</h3>
- <p>Match the number with the correct number of objects.</p>
- <div class="digits" id="numberQuestion">3</div>
- <div class="game-grid" id="numberChoices"></div>
- <div class="feedback" id="numberResult">Choose the correct answer.</div>
- <button class="action light" onclick="nextNumberQuestion()">Next Question →</button>
- </div>`;
- const questions=[
-  {n:1,choices:["🍎","🍎🍎","🍎🍎🍎"],a:0},
-  {n:2,choices:["⭐","⭐⭐","⭐⭐⭐"],a:1},
-  {n:3,choices:["🐟","🐟🐟","🐟🐟🐟"],a:2},
-  {n:4,choices:["⚽⚽","⚽⚽⚽⚽","⚽"],a:1},
-  {n:5,choices:["🌸🌸🌸","🌸🌸🌸🌸🌸","🌸"],a:1}
- ];
- let index=0;
- window.nextNumberQuestion=function(){
-  index=(index+1)%questions.length;showNumberQuestion();
- };
- function showNumberQuestion(){
-  const q=questions[index];
-  document.getElementById("numberQuestion").textContent=q.n;
-  document.getElementById("numberResult").textContent="How many objects?";
-  const box=document.getElementById("numberChoices");box.innerHTML="";
-  q.choices.forEach((x,i)=>{
-   const b=document.createElement("button");b.className="choice";
-   b.textContent=x;b.style.fontSize="25px";
-   b.onclick=()=>{
-    if(i===q.a){
-     document.getElementById("numberResult").textContent="Correct! Well done! 🎉";
-     b.classList.add("correct");
-    }else{
-     document.getElementById("numberResult").textContent="Not quite. Try again!";
-     b.classList.add("wrong");
-    }
-   };
-   box.appendChild(b);
-  });
- }
- showNumberQuestion();
-}
-
-/* CLASS 4 – MATHS */
-function renderClass4(c){
- c.innerHTML=`
- <div class="activity-panel">
- <h3>➕ Activity 1 – Quick Maths</h3>
- <p>Solve the question and enter your answer.</p>
- <div class="digits" id="mathQuestion">5 + 3 = ?</div>
- <input class="answer" type="number" id="mathAnswer" placeholder="Your answer">
- <br><button class="action" onclick="checkMath()">Check Answer</button>
- <button class="action light" onclick="newMath()">Next Question</button>
- <div class="feedback" id="mathResult">You can do it!</div>
- </div>
- <div class="activity-panel">
- <h3>📐 Activity 2 – Shapes</h3>
- <p>Learn the names of common shapes.</p>
- <div class="planet-grid">
- <div class="planet"><span>🔴</span>Circle</div>
- <div class="planet"><span>🟦</span>Square</div>
- <div class="planet"><span>🔺</span>Triangle</div>
- <div class="planet"><span>▭</span>Rectangle</div>
- </div>
- </div>`;
- let a=5,b=3;
- window.newMath=function(){
-  a=Math.floor(Math.random()*20)+1;
-  b=Math.floor(Math.random()*20)+1;
-  document.getElementById("mathQuestion").textContent=`${a} + ${b} = ?`;
-  document.getElementById("mathAnswer").value="";
-  document.getElementById("mathResult").textContent="Solve the question!";
- };
- window.checkMath=function(){
-  const answer=Number(document.getElementById("mathAnswer").value);
-  document.getElementById("mathResult").textContent=
-   answer===a+b?"🎉 Excellent! Your answer is correct!":"Try again. Keep thinking!";
- };
-}
-
-/* CLASS 5 – QUIZ */
-function renderClass5(c){
- c.innerHTML=`
- <div class="activity-panel">
- <h3>🏆 General Knowledge Quiz</h3>
- <p>Choose the correct answer.</p>
- <div class="score" id="quizScore">Score: 0</div>
- <h3 id="quizQuestion">Which is the national bird of India?</h3>
- <div class="game-grid" id="quizChoices"></div>
- <div class="feedback" id="quizResult">Select your answer.</div>
- <button class="action light" onclick="nextQuiz()">Next Question →</button>
- </div>`;
- const questions=[
-  {q:"Which is the national bird of India?",o:["Parrot","Peacock","Crow","Eagle"],a:1},
-  {q:"How many days are there in a week?",o:["5","6","7","8"],a:2},
-  {q:"Which planet do we live on?",o:["Mars","Earth","Jupiter","Venus"],a:1},
-  {q:"What is the colour of a ripe banana?",o:["Blue","Green","Yellow","Black"],a:2},
-  {q:"Which animal is called the King of the Jungle?",o:["Elephant","Lion","Tiger","Bear"],a:1}
- ];
- let index=0,score=0,answered=false;
- window.nextQuiz=function(){
-  index=(index+1)%questions.length;answered=false;showQuiz();
- };
- function showQuiz(){
-  const q=questions[index];
-  document.getElementById("quizQuestion").textContent=q.q;
-  document.getElementById("quizResult").textContent="Select your answer.";
-  const box=document.getElementById("quizChoices");box.innerHTML="";
-  q.o.forEach((x,i)=>{
-   const b=document.createElement("button");b.className="choice";b.textContent=x;
-   b.onclick=()=>{
-    if(answered)return;
-    answered=true;
-    if(i===q.a){
-     score++;
-     document.getElementById("quizResult").textContent="Correct! Great job! 🌟";
-     b.classList.add("correct");
-    }else{
-     document.getElementById("quizResult").textContent="Correct answer: "+q.o[q.a];
-     b.classList.add("wrong");
-     box.children[q.a].classList.add("correct");
-    }
-    document.getElementById("quizScore").textContent="Score: "+score;
-   };
-   box.appendChild(b);
-  });
- }
- showQuiz();
-}
-
-/* PAGE STARTUP */
-document.addEventListener("DOMContentLoaded",()=>{
- document.body.style.overflow="hidden";
-});
-</script>
-
-</body>
-</html>ionaryLastWord||pictureDictionary[dictionaryLetter][0]);
-}
+ else{
   document.getElementById("sentenceActivity").innerHTML=
   `<div class="activity-panel" style="text-align:center"><div style="font-size:60px">🏆</div><h3>Wonderful Reading!</h3><p>You have completed all 26 sentence cards.</p><button class="action" onclick="showSentence(0)">Practise Again ↻</button></div>`;
  }
@@ -1086,15 +672,223 @@ function previousSentence(){
  if(sentenceIndex>0)showSentence(sentenceIndex-1);
 }
 
-/* CLASS 1 – MY PICTURE DICTIONARY: 20 words for each letter */
-<div class="staff-card"><img src="muhammed-mk.jpeg" alt="Muhammed MK"><div class="staff-info"><h3>MUHAMMED MK</h3><p>Arabic Teacher</p><a href="tel:8075238623">☎ 8075238623</a></div></div>
-<div class="staff-card"><img src="shadiya.jpeg" alt="Shadiya"><div class="staff-info"><h3>SHADIYA</h3><p>Arabic Teacher</p><a href="tel:8304865838">☎ 8304865838</a></div></div>
-</div>
 
-<h3 style="color:#174f43;margin:30px 0 15px">Pre-Primary Teachers</h3>
-<div class="staff-grid">
-<div class="staff-card"><img src="shahina.jpeg" alt="Shahina"><div class="staff-info"><h3>SHAHINA</h3><p>KG Teacher</p><a href="tel:7034882824">☎ 7034882824</a></div></div>
-<div class="staff-card"><img src="jimna.jpeg" alt="Jimna"><div class="staff-info"><h3>JIMNA</h3><p>KG Teacher</p><a href="tel:8304818441">☎ 8304818441</a></div></div>
-</div>
-</div>
-</section>
+/* CLASS 1 – MY PICTURE DICTIONARY: 20 words for each letter */
+const pictureDictionary={"A": ["Apple", "Ant", "Axe", "Aeroplane", "Alligator", "Animal", "Ambulance", "Astronaut", "Apron", "Arm", "Arrow", "Acorn", "Anchor", "Angel", "Aquarium", "Artist", "Ankle", "Almond", "Avocado", "Apricot"], "B": ["Ball", "Bat", "Bear", "Bee", "Bird", "Banana", "Boat", "Book", "Bus", "Butterfly", "Bicycle", "Bread", "Balloon", "Bell", "Bottle", "Brush", "Bucket", "Button", "Branch", "Brick"], "C": ["Cat", "Car", "Cake", "Cow", "Cup", "Camel", "Camera", "Candle", "Cap", "Carrot", "Castle", "Chair", "Clock", "Cloud", "Clown", "Crab", "Crown", "Crayon", "Corn", "Chick"], "D": ["Dog", "Duck", "Drum", "Doll", "Door", "Desk", "Dolphin", "Donkey", "Dinosaur", "Daisy", "Diamond", "Doctor", "Dragon", "Dress", "Donut", "Deer", "Date", "Dove", "Drawer", "Drill"], "E": ["Elephant", "Egg", "Eagle", "Ear", "Earth", "Engine", "Envelope", "Eraser", "Elk", "Eight", "Elbow", "Eye", "Eel", "Emerald", "Evening", "Exercise", "Earring", "Exit", "Ewe", "Eskimo"], "F": ["Fish", "Fan", "Frog", "Flower", "Flag", "Fox", "Farm", "Feather", "Finger", "Fire", "Firefighter", "Flute", "Fork", "Forest", "Football", "Fountain", "Family", "Flamingo", "Fridge", "Firefly"], "G": ["Goat", "Girl", "Grapes", "Guitar", "Garden", "Giraffe", "Gift", "Glass", "Globe", "Gloves", "Gold", "Goose", "Grass", "Green", "Gate", "Garlic", "Guava", "Gum", "Glider", "Gown"], "H": ["Hat", "Hen", "Horse", "House", "Hand", "Heart", "Helicopter", "Honey", "Hammer", "Hippo", "Hill", "Honeybee", "Hospital", "Hotel", "Hotdog", "Hanger", "Harp", "Hedgehog", "Hammock", "Hamster"], "I": ["Ice", "Igloo", "Insect", "Ink", "Iron", "Island", "Iceberg", "Ivy", "Icicle", "Idea", "Invitation", "Inside", "Internet", "Instrument", "Inch", "India", "Infant", "Iris", "Inkpot", "Inchworm"], "J": ["Jug", "Jam", "Jeep", "Jellyfish", "Jacket", "Jaguar", "Jar", "Juice", "Jet", "Jigsaw", "Jockey", "Jewel", "Joiner", "Juggler", "Jungle", "July", "Jumping", "Jelly", "Jumper", "Jasmine"], "K": ["Kite", "King", "Key", "Kangaroo", "Kettle", "Kitten", "Koala", "Kiwi", "Keyboard", "Kitchen", "Knee", "Knife", "Knob", "Knot", "Karate", "Kayak", "Kernel", "Ketchup", "Kiosk", "Kale"], "L": ["Lion", "Leaf", "Lamp", "Lemon", "Ladder", "Ladybug", "Lizard", "Lock", "Lemonade", "Library", "Lorry", "Lunch", "Light", "Lighthouse", "Lotus", "Lamb", "Lollipop", "Lid", "Locket", "Leaflet"], "M": ["Mango", "Monkey", "Moon", "Mouse", "Milk", "Mountain", "Motorbike", "Map", "Mirror", "Mitten", "Mug", "Mushroom", "Music", "Magnet", "Mermaid", "Mittens", "Mop", "Motor", "Melon", "Marble"], "N": ["Nest", "Nose", "Net", "Nurse", "Nail", "Necklace", "Notebook", "Newspaper", "Night", "Nightingale", "Nut", "Noodles", "Number", "Needle", "Newt", "Nectar", "Nectarine", "Ninja", "Nutmeg", "Noodle"], "O": ["Orange", "Owl", "Ox", "Octopus", "Oven", "Onion", "Ocean", "Olive", "Ostrich", "Orchid", "Orbit", "Oil", "Oar", "Opera", "Organ", "Oat", "Oyster", "Oxygen", "Ornament", "Octagon"], "P": ["Parrot", "Pen", "Pencil", "Panda", "Peacock", "Pizza", "Potato", "Pumpkin", "Plate", "Plane", "Pig", "Penguin", "Pineapple", "Pan", "Plant", "Pocket", "Puppy", "Pillow", "Pear", "Peanut"], "Q": ["Queen", "Quilt", "Quail", "Quarter", "Question", "Queue", "Quokka", "Quartz", "Quill", "Quiet", "Quiver", "Quiz", "Quince", "Quick", "Quickstep", "Quality", "Quantity", "Quarry", "Quahog", "Quailfish"], "R": ["Rabbit", "Rose", "Ring", "Robot", "Rainbow", "Rocket", "Ruler", "River", "Road", "Rooster", "Radio", "Rain", "Raincoat", "Ribbon", "Rock", "Rocketship", "Raccoon", "Rope", "Raisin", "Racket"], "S": ["Sun", "Star", "Snake", "Ship", "Shoe", "Sheep", "Spoon", "School", "Spider", "Strawberry", "Scissors", "Soap", "Socks", "Sandwich", "Snowman", "Squirrel", "Seal", "Starfish", "Swing", "Skirt"], "T": ["Tiger", "Table", "Train", "Tree", "Tomato", "Turtle", "Telephone", "Toothbrush", "Track", "Tractor", "Truck", "Tent", "Teddy", "Toad", "Trophy", "Towel", "Tulip", "Tap", "Teapot", "Telescope"], "U": ["Umbrella", "Unicorn", "Uniform", "Urn", "Umpire", "Uncle", "Underwear", "Utensil", "Ukulele", "Universe", "University", "Up", "Upstairs", "Urchin", "Uniformity", "U-turn", "Unicycle", "Udon", "Uvula", "Utah"], "V": ["Van", "Violin", "Vase", "Vegetables", "Volcano", "Village", "Violinist", "Vest", "Velvet", "Vulture", "Vehicle", "Vegetation", "Vegetable", "Vet", "Vine", "Violet", "Viola", "Vanilla", "Vacuum", "Vending"], "W": ["Watch", "Watermelon", "Whale", "Window", "Wagon", "Wolf", "Water", "Wheel", "Wheelbarrow", "Windmill", "Wings", "Worm", "Walnut", "Well", "Whistle", "Waffle", "Witch", "Wig", "Wreath", "Wood"], "X": ["Xylophone", "X-ray", "Xylem", "Xenops", "Xerus", "Xenia", "Xebec", "Xenon", "Xerophyte", "Xanthic", "Xanthin", "Xanthate", "Xylograph", "Xylography", "Xyloid", "Xylitol", "Xylose", "Xyst", "Xyster", "Xiphoid"], "Y": ["Yak", "Yo-yo", "Yacht", "Yellow", "Yarn", "Yam", "Yawn", "Year", "Yolk", "Yogurt", "Yoga", "Yard", "Young", "Yummy", "Yeti", "Yucca", "Yew", "Yodel", "Yolk-sac", "Yelper"], "Z": ["Zebra", "Zoo", "Zip", "Zipper", "Zero", "Zigzag", "Zucchini", "Zombie", "Zone", "Zoom", "Zeal", "Zebu", "Zinnia", "Zinc", "Zeppelin", "Zest", "Zither", "Zookeeper", "Zebra-finch", "Zodiac"]};
+let dictionaryLetter="A",dictionaryLastWord="";
+function pictureForWord(word){
+ const w=word.toLowerCase();
+ if(/apple|apricot|avocado|almond|orange|lemon|mango|banana|grape|guava|kiwi|watermelon|pear|pineapple|potato|tomato|carrot|onion|garlic|yam|zucchini|cucumber|corn|pea|nut|date|olive|oat|nectarine|quince|raisin|yolk|yogurt|bread|pizza|cake|donut|jam|jelly|milk|cheese|egg|noodle|sandwich|waffle/.test(w))return "🍎";
+ if(/animal|antelope|ant|alligator|bear|bee|bird|butterfly|cat|cow|camel|crab|deer|dog|duck|dolphin|donkey|dragon|eagle|elephant|elk|fish|fox|frog|flamingo|goat|giraffe|goose|hedgehog|hen|horse|hippo|hamster|insect|jaguar|jellyfish|kangaroo|kitten|koala|lion|ladybug|lizard|lamb|monkey|mouse|newt|owl|ox|octopus|ostrich|pig|panda|parrot|peacock|penguin|puppy|rabbit|raccoon|rooster|snake|sheep|spider|squirrel|seal|starfish|tiger|turtle|toad|unicorn|vulture|whale|wolf|worm|yak|yeti|zebra|zebu|xerus|xenops/.test(w))return "🐾";
+ if(/airplane|aeroplane|ambulance|boat|bus|bicycle|car|helicopter|jeep|jet|kayak|lorry|motorbike|plane|rocket|ship|train|tractor|truck|van|wagon|yacht|zeppelin|unicycle|vehicle/.test(w))return "🚗";
+ if(/book|notebook|newspaper|pencil|pen|eraser|ruler|desk|school|library|keyboard|map|paper|question|quiz|dictionary|instrument|xylophone|violin|guitar|flute|drum|radio|watch|clock|camera|telephone|trophy/.test(w))return "📚";
+ if(/flower|daisy|rose|lotus|orchid|zinnia|leaf|tree|grass|forest|garden|vine|yucca|yew|eucalyptus|plant|coconut/.test(w))return "🌼";
+ if(/house|home|door|window|chair|table|lamp|bed|cup|glass|plate|spoon|fork|bottle|bucket|broom|brush|candle|mirror|mug|oven|pan|kettle|key|lock|umbrella|hat|shoe|sock|dress|shirt|skirt|vest|jacket|uniform|towel|pillow|quilt|tent|bag/.test(w))return "🏠";
+ if(/sun|star|moon|earth|planet|universe|ocean|river|mountain|hill|island|rain|cloud|wind|water|fire|ice|snow|volcano|rainbow|orbit|x-ray|xylem|xenon/.test(w))return "🌍";
+ return "⭐";
+}
+function renderDictionary(){
+ const letters=document.getElementById("dictionaryLetters");letters.innerHTML="";
+ Object.keys(pictureDictionary).forEach(letter=>{
+  const b=document.createElement("button");b.className="dictionary-letter"+(letter===dictionaryLetter?" active":"");b.textContent=letter;
+  b.onclick=()=>{dictionaryLetter=letter;renderDictionary();};letters.appendChild(b);
+ });
+ const words=pictureDictionary[dictionaryLetter];
+ document.getElementById("dictionaryHeading").textContent=`Letter ${dictionaryLetter} · ${words.length} words`;
+ const grid=document.getElementById("dictionaryGrid");grid.innerHTML="";
+ words.forEach(word=>{
+  const card=document.createElement("div");card.className="dictionary-card";
+  const pic=document.createElement("span");pic.className="dictionary-picture";pic.textContent=pictureForWord(word);
+  const label=document.createElement("div");label.className="dictionary-word";label.textContent=word;
+  const btn=document.createElement("button");btn.textContent="🔊 Listen";btn.onclick=()=>playDictionaryWord(word);
+  card.append(pic,label,btn);grid.appendChild(card);
+ });
+ document.getElementById("dictionaryStatus").textContent=`Explore the words that begin with ${dictionaryLetter}. Tap any word to hear it!`;
+}
+function playDictionaryWord(word){
+ dictionaryLastWord=word;
+ if(!("speechSynthesis" in window)){document.getElementById("dictionaryStatus").textContent="Speech is not supported in this browser.";return;}
+ speechSynthesis.cancel();
+ const status=document.getElementById("dictionaryStatus");
+ status.textContent=`Spelling: ${word.toUpperCase().split("").join(" · ")}`;
+ const letters=word.replace(/[^a-z]/gi,"").toUpperCase().split("");
+ let delay=0;
+ letters.forEach(letter=>{
+  const utter=new SpeechSynthesisUtterance(letter);utter.lang="en-IN";utter.rate=.68;
+  setTimeout(()=>speechSynthesis.speak(utter),delay);delay+=520;
+ });
+ setTimeout(()=>{
+  const whole=new SpeechSynthesisUtterance(word+"!");whole.lang="en-IN";whole.rate=.78;
+  whole.onstart=()=>{status.textContent=`Now listen: ${word}!`;};
+  whole.onend=()=>{status.textContent=`Great job! You learned: ${word}`;};
+  speechSynthesis.speak(whole);
+ },delay+150);
+}
+function replayDictionary(){playDictionaryWord(dictionaryLastWord||pictureDictionary[dictionaryLetter][0]);}
+
+/* CLASS 2 – READING CARDS */
+const reading=[
+{word:"SUN",emoji:"☀️",sentence:"The sun is hot.",question:"Which word names the picture?",options:["SUN","PEN","CUP"],answer:"SUN"},
+{word:"CAT",emoji:"🐱",sentence:"The cat is cute.",question:"Which animal is shown?",options:["DOG","CAT","COW"],answer:"CAT"},
+{word:"FISH",emoji:"🐟",sentence:"A fish can swim.",question:"What can a fish do?",options:["Fly","Swim","Run"],answer:"Swim"},
+{word:"TREE",emoji:"🌳",sentence:"The tree is tall.",question:"Which one is a big plant?",options:["Tree","Book","Ball"],answer:"Tree"},
+{word:"BIRD",emoji:"🐦",sentence:"The bird can fly.",question:"What can a bird do?",options:["Fly","Swim","Sleep"],answer:"Fly"}
+];
+let readIndex=0,readAnswered=false;
+function renderClass2(c){readIndex=0;showReading(c);}
+function showReading(c){
+ readAnswered=false;const q=reading[readIndex];
+ c.innerHTML=`<div class="activity-panel">
+ <div class="score">Reading Card ${readIndex+1} of ${reading.length}</div>
+ <div style="text-align:center;padding:15px">
+ <div style="font-size:65px">${q.emoji}</div><h2 style="color:#174f43">${q.word}</h2>
+ <p style="font-size:19px">${q.sentence}</p>
+ <button class="action light" onclick="speakText('${q.sentence}')">🔊 Listen</button></div>
+ <h3>${q.question}</h3><div class="game-grid">${q.options.map(x=>`<button class="choice" onclick="checkReading('${x}')">${x}</button>`).join("")}</div>
+ <div class="feedback" id="readFeedback">Choose the correct answer.</div>
+ <button class="action" onclick="nextReading()">${readIndex===reading.length-1?"Finish Reading":"Next Card →"}</button></div>`;
+}
+function checkReading(a){
+ if(readAnswered)return;
+ const q=reading[readIndex],f=document.getElementById("readFeedback");
+ if(a.toLowerCase()===q.answer.toLowerCase()){f.textContent="🌟 Excellent! Correct answer.";readAnswered=true;}
+ else f.textContent="Try again! Read the question carefully.";
+}
+function nextReading(){
+ if(!readAnswered){document.getElementById("readFeedback").textContent="Please answer correctly before continuing.";return;}
+ if(readIndex<reading.length-1){readIndex++;showReading(document.getElementById("activityContent"));}
+ else document.getElementById("activityContent").innerHTML=
+ `<div class="activity-panel" style="text-align:center"><div style="font-size:60px">📚</div><h2>Reading Completed!</h2><p>Well done! You finished all reading cards.</p><button class="action" onclick="renderClass2(document.getElementById('activityContent'))">Practise Again ↻</button></div>`;
+}
+
+/* CLASS 3 – NUMBER MATCHING */
+const pairs=[
+{number:"12",name:"Twelve"},{number:"25",name:"Twenty-five"},
+{number:"40",name:"Forty"},{number:"63",name:"Sixty-three"},
+{number:"100",name:"One hundred"}
+];
+let matchItems=[];
+function renderClass3(c){
+ activityScore=0;selectedNumber=null;
+ const items=[...pairs.map(p=>({value:p.number,type:"number",pair:p.number})),
+ ...pairs.map(p=>({value:p.name,type:"name",pair:p.number}))].sort(()=>Math.random()-.5);
+ matchItems=items;
+ c.innerHTML=`<div class="activity-panel">
+ <h3>🔢 Match the Number with its Name</h3>
+ <div class="score">Score: <span id="matchScore">0</span> / 5</div>
+ <p>Tap a number first, then its correct number name.</p>
+ <div class="game-grid" id="matchingGrid"></div>
+ <div class="feedback" id="matchFeedback">Let's start matching!</div>
+ <button class="action" onclick="renderClass3(document.getElementById('activityContent'))">↻ Restart Game</button></div>`;
+ items.forEach(item=>{
+  const b=document.createElement("button");b.className="choice";b.textContent=item.value;
+  b.dataset.type=item.type;b.dataset.pair=item.pair;b.onclick=()=>selectMatch(b);
+  document.getElementById("matchingGrid").appendChild(b);
+ });
+}
+function selectMatch(b){
+ if(b.disabled)return;
+ const f=document.getElementById("matchFeedback");
+ if(!selectedNumber){
+  if(b.dataset.type!=="number"){f.textContent="Select a number first.";return;}
+  selectedNumber=b;b.classList.add("selected");f.textContent="Now choose its number name.";return;
+ }
+ if(b===selectedNumber)return;
+ if(b.dataset.type==="number"){
+  selectedNumber.classList.remove("selected");selectedNumber=b;b.classList.add("selected");return;
+ }
+ if(selectedNumber.dataset.pair===b.dataset.pair){
+  selectedNumber.classList.remove("selected");selectedNumber.classList.add("correct");b.classList.add("correct");
+  selectedNumber.disabled=true;b.disabled=true;activityScore++;
+  document.getElementById("matchScore").textContent=activityScore;selectedNumber=null;
+  f.textContent=activityScore===5?"🏆 Fantastic! All five pairs matched!":"🎉 Correct match!";
+ }else{
+  selectedNumber.classList.remove("selected");selectedNumber=null;f.textContent="Not a match. Try another name.";
+ }
+}
+
+/* CLASS 4 – MATHS AND PLANETS */
+let numberDigits=[3,8,1,5];
+function renderClass4(c){
+ numberDigits=[3,8,1,5];
+ c.innerHTML=`<div class="activity-panel">
+ <h3>🔢 Four-Digit Number Challenge</h3>
+ <p>Use the given digits to make the greatest or smallest possible four-digit number.</p>
+ <div class="digits" id="digitDisplay">3 · 8 · 1 · 5</div>
+ <p><strong>Enter your answer:</strong></p>
+ <input class="answer" type="number" id="numberAnswer" placeholder="Enter 4-digit number">
+ <div><button class="action" onclick="checkNumber('greatest')">Check Greatest</button>
+ <button class="action light" onclick="checkNumber('smallest')">Check Smallest</button>
+ <button class="action light" onclick="newDigits()">New Digits ↻</button></div>
+ <div class="feedback" id="numberFeedback">Think carefully and enter your answer.</div></div>
+ <div class="activity-panel"><h3>🪐 Explore the Solar System</h3>
+ <p>Meet the eight planets in our solar system.</p>
+ <div class="planet-grid">
+ <div class="planet"><span>☿️</span>Mercury</div><div class="planet"><span>🟡</span>Venus</div>
+ <div class="planet"><span>🌍</span>Earth</div><div class="planet"><span>🔴</span>Mars</div>
+ <div class="planet"><span>🟠</span>Jupiter</div><div class="planet"><span>🪐</span>Saturn</div>
+ <div class="planet"><span>🔵</span>Uranus</div><div class="planet"><span>🌊</span>Neptune</div>
+ </div></div>`;
+}
+function newDigits(){
+ const pool=[1,2,3,4,5,6,7,8,9];numberDigits=[];
+ while(numberDigits.length<4)numberDigits.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+ document.getElementById("digitDisplay").textContent=numberDigits.join(" · ");
+ document.getElementById("numberAnswer").value="";
+ document.getElementById("numberFeedback").textContent="New digits are ready. Make your choice!";
+}
+function checkNumber(kind){
+ const val=document.getElementById("numberAnswer").value.trim();
+ const f=document.getElementById("numberFeedback");
+ if(!/^\d{4}$/.test(val)){f.textContent="Please enter a valid four-digit number.";return;}
+ const sorted=[...numberDigits].sort((a,b)=>kind==="greatest"?b-a:a-b);
+ const answer=sorted.join("");
+ f.textContent=val===answer?"🎉 Excellent! Your answer is correct: "+answer:"Not quite. Try again and check the order of the digits.";
+}
+
+/* CLASS 5 – QUIZ */
+const quiz=[
+{q:"What is 125 + 275?",o:["300","400","500","350"],a:"400"},
+{q:"Which is the largest planet?",o:["Earth","Mars","Jupiter","Venus"],a:"Jupiter"},
+{q:"What comes next: 2, 4, 8, 16, __?",o:["18","24","30","32"],a:"32"},
+{q:"How many sides does a hexagon have?",o:["5","6","7","8"],a:"6"},
+{q:"Which of these is a mammal?",o:["Shark","Dolphin","Crocodile","Frog"],a:"Dolphin"},
+{q:"What is 9 × 8?",o:["63","72","81","64"],a:"72"},
+{q:"Which gas do plants absorb?",o:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],a:"Carbon dioxide"},
+{q:"What is the smallest four-digit number?",o:["999","1000","1001","1111"],a:"1000"}
+];
+let quizIndex=0,quizScore=0,quizLocked=false;
+function renderClass5(c){quizIndex=0;quizScore=0;quizLocked=false;showQuiz(c);}
+function showQuiz(c){
+ if(quizIndex>=quiz.length){
+  c.innerHTML=`<div class="activity-panel" style="text-align:center">
+  <div style="font-size:60px">🏆</div><h2>Quiz Completed!</h2>
+  <div class="digits">${quizScore} / ${quiz.length}</div>
+  <p>You have completed the Class 5 Quiz Challenge.</p>
+  <button class="action" onclick="renderClass5(document.getElementById('activityContent'))">Play Again ↻</button></div>`;
+  return;
+ }
+ quizLocked=false;const q=quiz[quizIndex];
+ c.innerHTML=`<div class="activity-panel">
+ <div class="score">Question ${quizIndex+1} of ${quiz.length} | Score: ${quizScore}</div>
+ <h3 style="font-size:20px">${q.q}</h3>
+ <div class="game-grid">${q.o.map(x=>`<button class="choice" onclick="answerQuiz(this,'${x}')">${x}</button>`).join("")}</div>
+ <div class="feedback" id="quizFeedback">Choose the correct answer.</div>
+ <button class="action" id="quizNext" onclick="nextQuiz()" disabled>Next Question →</button></div>`;
+}
+function answerQuiz(button,answer){
+ if(quizLocked)return;quizLocked=true;
+ const correct=quiz[quizIndex].a;
+ document.querySelectorAll("#activityContent .choice").forEach(b=>{
+  b.disabled=true;if(b.textContent===correct)b.classList.add("correct");
+ });
+ if(answer===correct){quizScore++;document.getElementById("quizFeedback").textContent="🌟 Correct answer!";}
+ else{button.classList.add("wrong");document.getElementById("quizFeedback").textContent="The correct answer is "+correct+".";}
+ document.getElementById("quizNext").disabled=false;
+}
+function nextQuiz(){if(!quizLocked)return;quizIndex++;showQuiz(document.getElementById("activityContent"));}
+
+document.addEventListener("keydown",e=>{if(e.key==="Escape")hideViews();});
+</script>
+</body>
+</html>
