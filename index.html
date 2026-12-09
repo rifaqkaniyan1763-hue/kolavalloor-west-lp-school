@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -164,28 +163,7 @@ header{position:sticky;top:0;z-index:1000;background:white;box-shadow:0 3px 15px
 .planet{background:#edf4ef;border-radius:12px;padding:15px;text-align:center;color:var(--green);font-weight:800}
 .planet span{display:block;font-size:28px}
 .digits{font-size:30px;letter-spacing:8px;color:var(--green);background:#edf4ef;text-align:center;padding:18px;border-radius:13px;margin:15px 0;font-weight:900}
-.answer{width:100%;max-width:300px;padding:13px;border:2px solid #dce8df;border-radius:10px;font-size:20px;margin:10px 0}
-
-/* CLASS 1 NEXT ACTIVITY */
-.next-activity{background:linear-gradient(135deg,#fff7df,#edf5ef);border:2px dashed #d7a94b}
-.sentence-card{
- background:white;border-radius:20px;padding:20px;text-align:center;
- border:1px solid #e8eee9;box-shadow:0 5px 18px #00000008;
- cursor:pointer;transition:.25s;
-}
-.sentence-card:active{transform:scale(.98)}
-.sentence-picture{font-size:76px;display:block;margin:12px auto;animation:pictureFloat 2.5s infinite ease-in-out}
-.sentence-text{font-size:clamp(22px,4vw,32px);font-weight:900;color:var(--green);margin:12px 0}
-.sentence-hint{font-size:13px;color:var(--muted)}
-@keyframes pictureFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
-.sentence-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:15px}
-footer{background:#143e35;color:#d9e8e0;padding:42px 0 20px}
-.footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:25px}
-footer h3{color:white;margin-bottom:10px}
-footer p,footer a{font-size:13px;color:#d0dfd8}
-.footer-bottom{text-align:center;border-top:1px solid #ffffff25;margin-top:25px;padding-top:17px;font-size:12px}
-
-@media(max-width:1000px){
+.answer{width:100%;max-width:300p@media(max-width:1000px){
  .links{gap:8px}.links a{font-size:10px}
  .class-grid{grid-template-columns:repeat(3,1fr)}
 }
@@ -219,6 +197,50 @@ footer p,footer a{font-size:13px;color:#d0dfd8}
  .staff-grid{grid-template-columns:1fr}
  .staff-card img{height:280px}
 }
+/* PICTURE DICTIONARY DESIGN */
+.dictionary-letters{
+ display:flex;gap:7px;flex-wrap:wrap;margin:16px 0;
+}
+.dictionary-letter{
+ width:38px;height:38px;border:0;border-radius:10px;
+ background:#e8f2ec;color:#174f43;font-weight:900;
+}
+.dictionary-letter.active{background:#174f43;color:white}
+.dictionary-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+}
+.dictionary-card{
+ background:white;border:1px solid #e5ece7;border-radius:15px;
+ padding:13px 8px;text-align:center;transition:.25s;
+}
+.dictionary-card:hover{transform:translateY(-5px);box-shadow:0 8px 20px #00000012}
+.dictionary-picture{
+ display:block;font-size:38px;margin:8px auto;
+ animation:pictureFloat 2.5s infinite ease-in-out;
+}
+.dictionary-word{font-weight:800;color:#174f43;margin:8px 0}
+.dictionary-card button{
+ border:0;background:#e8f2ec;color:#174f43;
+ padding:7px 12px;border-radius:20px;font-weight:800;font-size:12px;
+}
+.dictionary-status{
+ background:#edf5ef;padding:13px;border-radius:12px;
+ color:#174f43;font-weight:700;margin:12px 0;
+}
+.fireworks-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.firework-particle{
+ position:absolute;font-size:24px;
+ animation:fireworkBurst 1.3s ease-out forwards;
+}
+@keyframes fireworkBurst{
+ 0%{opacity:0;transform:translate(0,0) scale(.3)}
+ 20%{opacity:1}
+ 100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.8)}
+}
+@media(max-width:600px){
+ .dictionary-grid{grid-template-columns:repeat(2,1fr)}
+ .dictionary-letter{width:34px;height:34px}
+}
 </style>
 </head>
 
@@ -238,7 +260,7 @@ footer p,footer a{font-size:13px;color:#d0dfd8}
   <p>Rooted in Heritage, Shaping Tomorrow.</p>
   <div class="launch-year">1927 — 2027</div>
   <p>Celebrating 100 Years of Educational Excellence</p>
-  <button class="launch-btn" onclick="launchWebsite()">🚀 LAUNCH WEBSITE</button>
+  <button class="launch-btn" type="button" onclick="launchWebsite()">🚀 LAUNCH WEBSITE</button>
  </div>
 </div>
 
@@ -288,9 +310,27 @@ footer p,footer a{font-size:13px;color:#d0dfd8}
 <div class="photo-caption">Kolavalloor West LP School</div>
 </div>
 </div>
-</section>
+</section>x;padding:13px;border:2px solid #dce8df;border-radius:10px;font-size:20px;margin:10px 0}
 
-<div class="container facts"><div class="facts-grid">
+/* CLASS 1 NEXT ACTIVITY */
+.next-activity{background:linear-gradient(135deg,#fff7df,#edf5ef);border:2px dashed #d7a94b}
+.sentence-card{
+ background:white;border-radius:20px;padding:20px;text-align:center;
+ border:1px solid #e8eee9;box-shadow:0 5px 18px #00000008;
+ cursor:pointer;transition:.25s;
+}
+.sentence-card:active{transform:scale(.98)}
+.sentence-picture{font-size:76px;display:block;margin:12px auto;animation:pictureFloat 2.5s infinite ease-in-out}
+.sentence-text{font-size:clamp(22px,4vw,32px);font-weight:900;color:var(--green);margin:12px 0}
+.sentence-hint{font-size:13px;color:var(--muted)}
+@keyframes pictureFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+.sentence-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:15px}
+footer{background:#143e35;color:#d9e8e0;padding:42px 0 20px}
+.footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:25px}
+footer h3{color:white;margin-bottom:10px}
+footer p,footer a{font-size:13px;color:#d0dfd8}
+.footer-bottom{text-align:center;border-top:1px solid #ffffff25;margin-top:25px;padding-top:17px;font-size:12px}
+ <div class="container facts"><div class="facts-grid">
 <div class="fact"><strong>1927</strong><span>Established</span></div>
 <div class="fact"><strong>100</strong><span>Years of Legacy</span></div>
 <div class="fact"><strong>1–5</strong><span>Primary Classes</span></div>
@@ -432,20 +472,7 @@ footer p,footer a{font-size:13px;color:#d0dfd8}
 </div>
 
 <h3 style="color:#174f43;margin:30px 0 15px">Arabic Teachers</h3>
-<div class="staff-grid">
-<div class="staff-card"><img src="muhammed-mk.jpeg" alt="Muhammed MK"><div class="staff-info"><h3>MUHAMMED MK</h3><p>Arabic Teacher</p><a href="tel:8075238623">☎ 8075238623</a></div></div>
-<div class="staff-card"><img src="shadiya.jpeg" alt="Shadiya"><div class="staff-info"><h3>SHADIYA</h3><p>Arabic Teacher</p><a href="tel:8304865838">☎ 8304865838</a></div></div>
-</div>
-
-<h3 style="color:#174f43;margin:30px 0 15px">Pre-Primary Teachers</h3>
-<div class="staff-grid">
-<div class="staff-card"><img src="shahina.jpeg" alt="Shahina"><div class="staff-info"><h3>SHAHINA</h3><p>KG Teacher</p><a href="tel:7034882824">☎ 7034882824</a></div></div>
-<div class="staff-card"><img src="jimna.jpeg" alt="Jimna"><div class="staff-info"><h3>JIMNA</h3><p>KG Teacher</p><a href="tel:8304818441">☎ 8304818441</a></div></div>
-</div>
-</div>
-</section>
-
-<!-- ADMISSION VIEW -->
+<div class="staff-grid"><!-- ADMISSION VIEW -->
 <section class="full-view" id="admissionView">
 <div class="view-header">
 <button class="back" onclick="hideViews()">← Back</button>
@@ -527,21 +554,30 @@ footer p,footer a{font-size:13px;color:#d0dfd8}
 function launchWebsite(){
  const screen=document.getElementById("launchScreen");
  const layer=document.getElementById("fireworksLayer");
+ if(!screen || screen.dataset.launched==="true") return;
+ screen.dataset.launched="true";
+ const button=screen.querySelector(".launch-btn");
+ if(button) button.disabled=true;
  const symbols=["✨","🎆","🎇","🌟","💥","⭐"];
- for(let i=0;i<42;i++){
-  const p=document.createElement("span");
-  p.className="firework-particle";
-  p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
-  p.style.left=(5+Math.random()*90)+"%";
-  p.style.top=(8+Math.random()*78)+"%";
-  p.style.setProperty("--dx",(Math.random()*180-90)+"px");
-  p.style.setProperty("--dy",(Math.random()*-180-30)+"px");
-  p.style.animationDelay=(Math.random()*.35)+"s";
-  layer.appendChild(p);
+ if(layer){
+  for(let i=0;i<42;i++){
+   const p=document.createElement("span");
+   p.className="firework-particle";
+   p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+   p.style.left=(5+Math.random()*90)+"%";
+   p.style.top=(8+Math.random()*78)+"%";
+   p.style.setProperty("--dx",(Math.random()*180-90)+"px");
+   p.style.setProperty("--dy",(Math.random()*-180-30)+"px");
+   p.style.animationDelay=(Math.random()*.35)+"s";
+   layer.appendChild(p);
+  }
  }
  screen.classList.add("hide");
  document.body.style.overflow="";
- setTimeout(()=>{screen.style.display="none";layer.innerHTML="";},1450);
+ window.setTimeout(()=>{
+  screen.style.display="none";
+  if(layer) layer.innerHTML="";
+ },900);
 }
 
 /* MOBILE MENU */
@@ -719,18 +755,7 @@ function showSentence(i){
 }
 function nextSentence(){
  if(sentenceIndex<25)showSentence(sentenceIndex+1);
- else{
-  document.getElementById("sentenceActivity").innerHTML=
-  `<div class="activity-panel" style="text-align:center"><div style="font-size:60px">🏆</div><h3>Wonderful Reading!</h3><p>You have completed all 26 sentence cards.</p><button class="action" onclick="showSentence(0)">Practise Again ↻</button></div>`;
- }
-}
-function previousSentence(){
- if(sentenceIndex>0)showSentence(sentenceIndex-1);
-}
-
-/* CLASS 1 – MY PICTURE DICTIONARY: 20 words for each letter */
-
-const pictureDictionary = {
+ else{const pictureDictionary = {
 A:["Apple","Ant","Axe","Aeroplane","Alligator","Animal","Ambulance","Astronaut","Apron","Arm","Arrow","Acorn","Anchor","Angel","Aquarium","Artist","Ankle","Almond","Avocado","Apricot"],
 B:["Ball","Bat","Bear","Bee","Bird","Banana","Boat","Book","Bus","Butterfly","Bicycle","Bread","Balloon","Bell","Bottle","Brush","Bucket","Button","Branch","Brick"],
 C:["Cat","Car","Cake","Cow","Cup","Camel","Camera","Candle","Cap","Carrot","Castle","Chair","Clock","Cloud","Clown","Crab","Crown","Crayon","Corn","Chick"],
@@ -856,55 +881,7 @@ function playDictionaryWord(word){
 }
 
 function replayDictionary(){
- playDictionaryWord(dictionaryLastWord||pictureDictionary[dictionaryLetter][0]);
-}
-
-<style>
-/* PICTURE DICTIONARY DESIGN */
-.dictionary-letters{
- display:flex;gap:7px;flex-wrap:wrap;margin:16px 0;
-}
-.dictionary-letter{
- width:38px;height:38px;border:0;border-radius:10px;
- background:#e8f2ec;color:#174f43;font-weight:900;
-}
-.dictionary-letter.active{background:#174f43;color:white}
-.dictionary-grid{
- display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
-}
-.dictionary-card{
- background:white;border:1px solid #e5ece7;border-radius:15px;
- padding:13px 8px;text-align:center;transition:.25s;
-}
-.dictionary-card:hover{transform:translateY(-5px);box-shadow:0 8px 20px #00000012}
-.dictionary-picture{
- display:block;font-size:38px;margin:8px auto;
- animation:pictureFloat 2.5s infinite ease-in-out;
-}
-.dictionary-word{font-weight:800;color:#174f43;margin:8px 0}
-.dictionary-card button{
- border:0;background:#e8f2ec;color:#174f43;
- padding:7px 12px;border-radius:20px;font-weight:800;font-size:12px;
-}
-.dictionary-status{
- background:#edf5ef;padding:13px;border-radius:12px;
- color:#174f43;font-weight:700;margin:12px 0;
-}
-.fireworks-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.firework-particle{
- position:absolute;font-size:24px;
- animation:fireworkBurst 1.3s ease-out forwards;
-}
-@keyframes fireworkBurst{
- 0%{opacity:0;transform:translate(0,0) scale(.3)}
- 20%{opacity:1}
- 100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.8)}
-}
-@media(max-width:600px){
- .dictionary-grid{grid-template-columns:repeat(2,1fr)}
- .dictionary-letter{width:34px;height:34px}
-}
-</style>
+ playDictionaryWord(dict</script>
 
 <script>
 /* CLASS 2 – WORD READING */
@@ -1099,4 +1076,25 @@ document.addEventListener("DOMContentLoaded",()=>{
 </script>
 
 </body>
-</html>
+</html>ionaryLastWord||pictureDictionary[dictionaryLetter][0]);
+}
+  document.getElementById("sentenceActivity").innerHTML=
+  `<div class="activity-panel" style="text-align:center"><div style="font-size:60px">🏆</div><h3>Wonderful Reading!</h3><p>You have completed all 26 sentence cards.</p><button class="action" onclick="showSentence(0)">Practise Again ↻</button></div>`;
+ }
+}
+function previousSentence(){
+ if(sentenceIndex>0)showSentence(sentenceIndex-1);
+}
+
+/* CLASS 1 – MY PICTURE DICTIONARY: 20 words for each letter */
+<div class="staff-card"><img src="muhammed-mk.jpeg" alt="Muhammed MK"><div class="staff-info"><h3>MUHAMMED MK</h3><p>Arabic Teacher</p><a href="tel:8075238623">☎ 8075238623</a></div></div>
+<div class="staff-card"><img src="shadiya.jpeg" alt="Shadiya"><div class="staff-info"><h3>SHADIYA</h3><p>Arabic Teacher</p><a href="tel:8304865838">☎ 8304865838</a></div></div>
+</div>
+
+<h3 style="color:#174f43;margin:30px 0 15px">Pre-Primary Teachers</h3>
+<div class="staff-grid">
+<div class="staff-card"><img src="shahina.jpeg" alt="Shahina"><div class="staff-info"><h3>SHAHINA</h3><p>KG Teacher</p><a href="tel:7034882824">☎ 7034882824</a></div></div>
+<div class="staff-card"><img src="jimna.jpeg" alt="Jimna"><div class="staff-info"><h3>JIMNA</h3><p>KG Teacher</p><a href="tel:8304818441">☎ 8304818441</a></div></div>
+</div>
+</div>
+</section>
