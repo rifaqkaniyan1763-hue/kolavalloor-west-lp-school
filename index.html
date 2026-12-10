@@ -219,7 +219,6 @@ footer p,footer a{font-size:13px;color:#d0dfd8}
  .staff-grid{grid-template-columns:1fr}
  .staff-card img{height:280px}
 }
-<style>
 /* PICTURE DICTIONARY DESIGN */
 .dictionary-letters{
  display:flex;gap:7px;flex-wrap:wrap;margin:16px 0;
@@ -264,7 +263,39 @@ footer p,footer a{font-size:13px;color:#d0dfd8}
  .dictionary-grid{grid-template-columns:repeat(2,1fr)}
  .dictionary-letter{width:34px;height:34px}
 }
-</style>
+
+/* ACTIVITY 4 – WH WORDS */
+.wh-words-grid{display:grid;grid-template-columns:1fr;gap:9px;margin:18px 0}
+.wh-word-card{width:100%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px;border:1px solid #e2ebe5;background:#fff;border-radius:12px;padding:12px 14px;text-align:center;color:var(--green);box-shadow:0 3px 12px #174f430d;transition:transform .2s,background .2s;cursor:pointer}
+.wh-word-card:hover,.wh-word-card:focus-visible{transform:translateY(-2px);background:#f3f8f4;outline:2px solid #d7a94b}
+.wh-word-card strong{display:block;font-size:19px;font-weight:800;padding:5px;border-right:1px solid #dce7df}
+.wh-word-card .wh-meaning{display:block;color:#354b43;font-size:17px;font-weight:700;padding:5px}
+.wh-word-card .wh-speaker{grid-column:1 / -1;display:block;font-size:13px;color:#687873;margin-top:2px}
+@media(max-width:420px){.wh-word-card{padding:10px 8px;gap:5px}.wh-word-card strong{font-size:17px}.wh-word-card .wh-meaning{font-size:15px}}
+
+/* ACTIVITY 5 – BUILD A SENTENCE */
+.build-sentence-card{border:1px solid #e3ebe5;border-radius:16px;padding:18px;background:linear-gradient(145deg,#ffffff,#f3f8f4);margin-top:14px}
+.build-picture{font-size:clamp(76px,15vw,118px);text-align:center;line-height:1.25;padding:14px;background:#edf5ef;border-radius:14px}
+.build-model{margin:12px auto 18px;text-align:center;color:#42564d;font-size:15px;font-weight:700;background:#fff8e8;border:1px dashed #d7a94b;border-radius:11px;padding:10px}
+.build-word-bank{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+.build-word{border:1px solid #dce8df;background:#edf4ef;color:#174f43;border-radius:10px;padding:13px 5px;font-weight:800;min-height:48px}
+.build-word:disabled{opacity:.38;text-decoration:line-through}
+.build-answer{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:12px 0}
+.build-slot{min-width:0;min-height:48px;border:2px dashed #b9cfc1;border-radius:9px;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:5px;font-size:13px;font-weight:800;color:#174f43;overflow-wrap:anywhere}
+.build-slot.filled{border-style:solid;background:#e9f4ec}
+.build-controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.build-progress{font-size:13px;font-weight:800;color:#687873;margin-bottom:8px}
+.build-feedback{min-height:48px;background:#edf5ef;border-radius:11px;padding:12px;margin-top:12px;text-align:center;font-weight:800;color:#174f43}
+@media(max-width:480px){.build-word-bank{gap:6px}.build-word{font-size:13px;padding:10px 3px}.build-answer{gap:4px}.build-slot{font-size:11px;min-height:44px;padding:3px}}
+
+
+/* CLASS 1 ACTIVITY MENU — navigation only; existing activity layouts stay intact */
+.class1-activity-menu{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 22px}
+.class1-activity-button{border:1px solid #dce8df;background:#fff;color:var(--green);border-radius:13px;padding:13px 8px;font-weight:800;box-shadow:0 3px 12px #00000008;transition:background .2s,transform .2s,border-color .2s}
+.class1-activity-button:hover{transform:translateY(-2px);border-color:var(--green2)}
+.class1-activity-button.active{background:var(--green);color:#fff;border-color:var(--green)}
+.class1-activity-view[hidden]{display:none!important}
+@media(max-width:650px){.class1-activity-menu{grid-template-columns:repeat(2,minmax(0,1fr))}.class1-activity-button:last-child{grid-column:1/-1}}
 </style>
 </head>
 
@@ -700,21 +731,238 @@ const sentenceActivities=[
 ["Z","സ്","Zebra","🦓","The zebra has stripes."]
 ];
 
+const whWords = [
+ ["Who", "ആര്"], ["What", "എന്ത്"], ["Where", "എവിടെ"], ["When", "എപ്പോൾ"],
+ ["Why", "എന്തുകൊണ്ട്"], ["Which", "ഏത്"], ["Whose", "ആരുടെ"], ["Whom", "ആരെ"],
+ ["How", "എങ്ങനെ"], ["How many", "എത്ര എണ്ണം"], ["How much", "എത്ര / എത്ര വില"],
+ ["How old", "എത്ര വയസ്സ്"], ["How long", "എത്ര നീളം / എത്ര സമയം"],
+ ["How far", "എത്ര ദൂരം"], ["How often", "എത്ര തവണ"], ["What time", "എത്ര മണിക്ക്"],
+ ["What colour", "ഏത് നിറം"], ["What day", "ഏത് ദിവസം"], ["What name", "എന്ത് പേര്"],
+ ["What size", "ഏത് വലുപ്പം"]
+];
+
+async function speakWhWord(index){
+ const item=whWords[index];
+ const status=document.getElementById("whWordStatus");
+ if(!item || !status) return;
+ if(!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)){
+  status.textContent="Speech is not supported in this browser. Meaning: "+item[1];
+  return;
+ }
+ const synth=window.speechSynthesis;
+ synth.cancel();
+ status.textContent="Speaking: "+item[0]+"…";
+ // Some browsers load their installed voices asynchronously.
+ let voices=synth.getVoices();
+ if(!voices.length){
+  await new Promise(resolve=>{
+   let finished=false;
+   const done=()=>{if(finished)return;finished=true;synth.removeEventListener("voiceschanged",done);resolve();};
+   synth.addEventListener("voiceschanged",done);
+   setTimeout(done,1200);
+  });
+  voices=synth.getVoices();
+ }
+ const mlVoice=voices.find(v=>/^ml(-|$)/i.test(v.lang));
+ const enVoice=voices.find(v=>/^en-IN$/i.test(v.lang)) ||
+               voices.find(v=>/^en-/i.test(v.lang));
+ const english=new SpeechSynthesisUtterance(item[0]);
+ english.lang="en-IN";
+ english.rate=0.82;
+ if(enVoice) english.voice=enVoice;
+ english.onend=()=>{
+  if(!mlVoice){
+   status.textContent=item[0]+" – "+item[1]+". ഈ ഉപകരണത്തിൽ ശരിയായ മലയാളം ശബ്ദം ലഭ്യമല്ല. മലയാളം അർത്ഥം സ്ക്രീനിൽ വായിക്കാം.";
+   return;
+  }
+  const malayalam=new SpeechSynthesisUtterance(item[1]);
+  malayalam.lang=mlVoice.lang;
+  malayalam.voice=mlVoice;
+  malayalam.rate=0.78;
+  malayalam.onend=()=>{status.textContent="പഠിച്ചു! "+item[0]+" – "+item[1];};
+  synth.speak(malayalam);
+ };
+ english.onerror=()=>{status.textContent="ശബ്ദം പ്രവർത്തിച്ചില്ല. "+item[0]+" – "+item[1];};
+ synth.speak(english);
+}
+
+function renderWhWords(){
+ const grid=document.getElementById("whWordsGrid");
+ if(!grid) return;
+ grid.innerHTML="";
+ whWords.forEach((item,index)=>{
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="wh-word-card";
+  button.setAttribute("aria-label",item[0]+", "+item[1]+". Play pronunciation");
+  const word=document.createElement("strong"); word.textContent=item[0];
+  const meaning=document.createElement("span"); meaning.className="wh-meaning"; meaning.textContent=item[1];
+  const speaker=document.createElement("span"); speaker.className="wh-speaker"; speaker.textContent="🔊 കേൾക്കാൻ ക്ലിക്ക് ചെയ്യുക";
+  button.append(word,meaning,speaker);
+  button.addEventListener("click",()=>speakWhWord(index));
+  grid.appendChild(button);
+ });
+}
+
+/* CLASS 1 – ACTIVITY 5: BUILD A SENTENCE */
+const buildSentenceItems=[
+ {letter:"A",picture:"🍎",sentence:"I can eat a red apple."},
+ {letter:"B",picture:"⚽",sentence:"The boy kicks the blue ball."},
+ {letter:"C",picture:"🐱",sentence:"A cute cat is sleeping here."},
+ {letter:"D",picture:"🐶",sentence:"The dog can run very fast."},
+ {letter:"E",picture:"🐘",sentence:"The big elephant eats green leaves."},
+ {letter:"F",picture:"🐟",sentence:"A fish can swim in water."},
+ {letter:"G",picture:"🐐",sentence:"The goat eats fresh green grass."},
+ {letter:"H",picture:"🏠",sentence:"This is my beautiful little house."},
+ {letter:"I",picture:"🍦",sentence:"I like to eat ice cream."},
+ {letter:"J",picture:"🫙",sentence:"The jug is full of water."},
+ {letter:"K",picture:"🪁",sentence:"My kite flies high above us."},
+ {letter:"L",picture:"🦁",sentence:"The lion is king of animals."},
+ {letter:"M",picture:"🥭",sentence:"I love to eat sweet mangoes."},
+ {letter:"N",picture:"🪺",sentence:"A bird lives in the nest."},
+ {letter:"O",picture:"🍊",sentence:"I eat a juicy orange today."},
+ {letter:"P",picture:"🦜",sentence:"The pretty parrot has green feathers."},
+ {letter:"Q",picture:"👑",sentence:"The queen wears a golden crown."},
+ {letter:"R",picture:"🐰",sentence:"A white rabbit hops in gardens."},
+ {letter:"S",picture:"☀️",sentence:"The bright sun shines in daytime."},
+ {letter:"T",picture:"🐯",sentence:"A strong tiger walks through forests."},
+ {letter:"U",picture:"☂️",sentence:"I use my umbrella in rain."},
+ {letter:"V",picture:"🚐",sentence:"The yellow van takes us home."},
+ {letter:"W",picture:"⌚",sentence:"My watch tells the right time."},
+ {letter:"X",picture:"🎼",sentence:"I play music on my xylophone."},
+ {letter:"Y",picture:"🪀",sentence:"The boy plays with his yo-yo."},
+ {letter:"Z",picture:"🦓",sentence:"Zebras have black and white stripes."}
+];
+let buildSentenceIndex=0;
+let buildSelectedWords=[];
+let buildChecked=false;
+function shuffleWords(words){
+ const a=[...words];
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+ if(a.join(" ").toLowerCase()===words.join(" ").toLowerCase() && a.length>1)[a[0],a[1]]=[a[1],a[0]];
+ return a;
+}
+let buildShuffledWords=[];
+function renderBuildSentence(){
+ const root=document.getElementById("buildSentenceActivity");
+ if(!root)return;
+ const item=buildSentenceItems[buildSentenceIndex];
+ const words=item.sentence.replace(/[.!?]+$/," ").trim().split(/\s+/);
+ buildSelectedWords=[];buildChecked=false;buildShuffledWords=shuffleWords(words);
+ root.innerHTML=`
+  <div class="build-sentence-card">
+   <div class="build-progress">LETTER ${item.letter} · ${buildSentenceIndex+1} OF 26</div>
+   <div class="build-picture" role="img" aria-label="Picture for letter ${item.letter}">${item.picture}</div>
+   <div class="build-model"><small>Read the sentence</small><br><span>${item.sentence}</span></div>
+   <h4 style="color:var(--green);margin:12px 0 5px">Arrange the Words</h4>
+   <p style="font-size:13px;color:var(--muted)">Tap each word in the correct order.</p>
+   <div class="build-word-bank" id="buildWordBank"></div>
+   <h4 style="color:var(--green);margin-top:14px">Your Answer</h4>
+   <div class="build-answer" id="buildAnswer" aria-live="polite"></div>
+   <div class="build-controls">
+    <button class="action light" onclick="resetBuildSentence()">↻ Try Again</button>
+    <button class="action" id="checkBuildAnswer" onclick="checkBuildSentence()" disabled>✓ Check Answer</button>
+   </div>
+   <div class="build-feedback" id="buildFeedback" aria-live="polite">Choose the words in the correct order.</div>
+  </div>`;
+ buildShuffledWords.forEach((word,index)=>{
+  const b=document.createElement("button");b.className="build-word";b.textContent=word;b.type="button";
+  b.onclick=()=>selectBuildWord(index,word,b);
+  document.getElementById("buildWordBank").appendChild(b);
+ });
+ drawBuildAnswer();
+}
+function drawBuildAnswer(){
+ const answer=document.getElementById("buildAnswer");if(!answer)return;
+ const total=buildSentenceItems[buildSentenceIndex].sentence.replace(/[.!?]+$/," ").trim().split(/\s+/).length;
+ answer.innerHTML="";
+ for(let i=0;i<total;i++){
+  const slot=document.createElement("div");slot.className="build-slot"+(buildSelectedWords[i]?" filled":"");
+  slot.textContent=buildSelectedWords[i]||String(i+1);
+  answer.appendChild(slot);
+ }
+ const check=document.getElementById("checkBuildAnswer");if(check)check.disabled=buildSelectedWords.length!==total||buildChecked;
+}
+function selectBuildWord(index,word,button){
+ if(buildChecked||button.disabled)return;
+ buildSelectedWords.push(word);button.disabled=true;drawBuildAnswer();
+ const feedback=document.getElementById("buildFeedback");if(feedback)feedback.textContent=`${buildSelectedWords.length} word${buildSelectedWords.length===1?"":"s"} selected.`;
+}
+function resetBuildSentence(){
+ if("speechSynthesis" in window)speechSynthesis.cancel();
+ renderBuildSentence();
+}
+function speakBuildResult(text,onend){
+ if(!("speechSynthesis" in window)){if(onend)onend();return;}
+ speechSynthesis.cancel();
+ const utter=new SpeechSynthesisUtterance(text);utter.lang="en-IN";utter.rate=.78;
+ if(onend)utter.onend=onend;
+ speechSynthesis.speak(utter);
+}
+function checkBuildSentence(){
+ const item=buildSentenceItems[buildSentenceIndex];
+ const expected=item.sentence.replace(/[.!?]+$/," ").trim().split(/\s+/);
+ if(buildSelectedWords.length!==expected.length)return;
+ buildChecked=true;drawBuildAnswer();
+ const correct=buildSelectedWords.every((w,i)=>w.toLowerCase()===expected[i].toLowerCase());
+ const feedback=document.getElementById("buildFeedback");
+ if(correct){
+  feedback.textContent="✓ Correct! Listen to the sentence.";feedback.style.background="#dff3e4";feedback.style.color="#174f43";
+  speakBuildResult(item.sentence,()=>{
+   if(buildSentenceIndex<25){
+    const f=document.getElementById("buildFeedback");if(f)f.textContent="Excellent! Moving to the next letter…";
+    setTimeout(()=>{buildSentenceIndex++;renderBuildSentence();},900);
+   }else{
+    const f=document.getElementById("buildFeedback");if(f)f.textContent="Wonderful! You completed all 26 sentences!";
+    const controls=document.querySelector("#buildSentenceActivity .build-controls");
+    if(controls)controls.innerHTML='<button class="action" onclick="buildSentenceIndex=0;renderBuildSentence()">Practise Again ↻</button>';
+   }
+  });
+ }else{
+  feedback.textContent="✗ The answer is wrong. Try again!";feedback.style.background="#ffe9e6";feedback.style.color="#963b32";
+  speakBuildResult("The answer is wrong. Try again!");
+  const controls=document.querySelector("#buildSentenceActivity .build-controls");
+  if(controls){controls.innerHTML='<button class="action" onclick="resetBuildSentence()">↻ Try Again</button>';}
+ }
+}
+
+function switchClass1Activity(activityNumber){
+ const views=document.querySelectorAll(".class1-activity-view");
+ views.forEach(view=>{view.hidden=true;});
+ const selected=document.getElementById("class1Activity"+activityNumber);
+ if(selected)selected.hidden=false;
+ document.querySelectorAll(".class1-activity-button").forEach((button,index)=>{
+  const active=index+1===activityNumber;
+  button.classList.toggle("active",active);
+  button.setAttribute("aria-pressed",active?"true":"false");
+ });
+}
+
 function renderClass1(c){
  phonicsIndex=0;
  c.innerHTML=`
- <div class="activity-panel">
+ <div class="class1-activity-menu" aria-label="Class 1 Activities">
+  <button type="button" class="class1-activity-button active" onclick="switchClass1Activity(1)">🔤 Activity 1</button>
+  <button type="button" class="class1-activity-button" onclick="switchClass1Activity(2)">🌈 Activity 2</button>
+  <button type="button" class="class1-activity-button" onclick="switchClass1Activity(3)">📖 Activity 3</button>
+  <button type="button" class="class1-activity-button" onclick="switchClass1Activity(4)">❓ Activity 4</button>
+  <button type="button" class="class1-activity-button" onclick="switchClass1Activity(5)">🧩 Activity 5</button>
+ </div>
+ <div class="activity-panel class1-activity-view" id="class1Activity1">
   <h3>🔤 Activity 1 – Alphabet & Phonics</h3>
   <p>Select a letter to learn its sound, Malayalam phonics and a word.</p>
   <div class="letter-grid" id="letterGrid"></div>
   <div class="feedback" id="phonicsResult">Choose any letter from A to Z.</div>
   <button class="action" onclick="speakSelected()">🔊 Hear Again</button>
  </div>
+ <div class="class1-activity-view" id="class1Activity2" hidden>
  <div class="activity-panel next-activity">
   <h3>🌈 Activity 2 – Read a Sentence</h3>
   <p>Look at the picture. Read the sentence. Touch the picture or press Listen to hear it.</p>
   <div id="sentenceActivity"></div>
  </div>
+ </div>
+ <div class="class1-activity-view" id="class1Activity3" hidden>
  <div class="activity-panel dictionary-panel">
   <h3>📖 Activity 3 – My Picture Dictionary</h3>
   <p>Explore 20 picture words for every letter. Tap a word to hear it spelled letter by letter, then hear the whole word.</p>
@@ -723,6 +971,22 @@ function renderClass1(c){
   <div class="dictionary-grid" id="dictionaryGrid"></div>
   <div class="dictionary-status" id="dictionaryStatus">Choose a word to listen and learn!</div>
   <button class="action light" onclick="replayDictionary()">🔁 Replay</button>
+ </div>
+ </div>
+ <div class="class1-activity-view" id="class1Activity4" hidden>
+ <div class="activity-panel wh-activity-panel">
+  <h3>❓ Activity 4 – WH Words</h3>
+  <p>Each row shows the English word and its Malayalam meaning. Tap any row to hear both.</p>
+  <div class="wh-words-grid" id="whWordsGrid"></div>
+  <div class="dictionary-status" id="whWordStatus" aria-live="polite">Choose a WH word to listen and learn!</div>
+ </div>
+ </div>
+ <div class="class1-activity-view" id="class1Activity5" hidden>
+ <div class="activity-panel build-sentence-panel">
+  <h3>🧩 Activity 5 – Build a Sentence</h3>
+  <p>Look at the picture, read the sentence, and tap the words in the correct order.</p>
+  <div id="buildSentenceActivity"></div>
+ </div>
  </div>`;
  phonics.forEach((p,i)=>{
   const b=document.createElement("button");
@@ -737,6 +1001,9 @@ function renderClass1(c){
  });
  showSentence(0);
  renderDictionary();
+ renderWhWords();
+ buildSentenceIndex=0;
+ renderBuildSentence();
 }
 
 function showPhonics(i){
